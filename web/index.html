@@ -309,6 +309,19 @@ select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
   <div class="fg"><label class="fl">Wages (monthly £)</label><input class="fi" type="number" id="ssb" placeholder="0.00" inputmode="decimal"></div>
   <div class="fg"><label class="fl">Child Benefit (monthly £)</label><input class="fi" type="number" id="sscb" placeholder="0.00" inputmode="decimal"></div>
 
+  <div class="ss">🏦 Overdrawn</div>
+  <p class="ds">Enter how much each account is below zero just before payday. For a balance of −£100, enter 100. Update or clear these amounts each payday.</p>
+  <div class="fg">
+    <label class="fl" for="odA">MemberA · Overdrawn (£)</label>
+    <input class="fi" type="number" inputmode="decimal" step="0.01" placeholder="0.00" id="odA">
+    <div class="ws" id="odAfterA" aria-live="polite"></div>
+  </div>
+  <div class="fg">
+    <label class="fl" for="odB">MemberB · Overdrawn (£)</label>
+    <input class="fi" type="number" inputmode="decimal" step="0.01" placeholder="0.00" id="odB">
+    <div class="ws" id="odAfterB" aria-live="polite"></div>
+  </div>
+
   <div class="ss">📅 Weeks This Month</div>
   <div class="fg"><label class="fl">Week count</label>
     <select class="fi" id="swk"><option value="3">3 weeks</option><option value="4">4 weeks</option><option value="5">5 weeks</option><option value="6">6 weeks</option></select>
@@ -448,7 +461,7 @@ function mergeChanges(before,mine,remote){
  }
  for(const field of ['weeks','theme'])result[field]=choose(before[field],mine[field],remote[field],field);
  for(const k of ['memberA','memberB']){
-  for(const field of ['basicWage',k==='memberA'?'commission':'childBenefit']){
+  for(const field of ['basicWage','overdrawn',k==='memberA'?'commission':'childBenefit']){
    result[k][field]=choose(before[k][field],mine[k][field],remote[k][field],cap(k)+' '+field);
   }
   const maps=[before,mine,remote].map(x=>new Map(x[k].bills.map(b=>[b.id,b])));
@@ -575,10 +588,12 @@ function calc(k){
     return {type,icon,label,items,total:items.filter(b=>!skipped(b)).reduce((sum,b)=>sum+b.portion,0)};
   });
   const cashOut=groups[0].total,bankOut=groups[1].total+groups[2].total;
-  const b=bank-bankOut,c=cash-cashOut;
+  const overdrawn=people.reduce((sum,key)=>sum+pennies(S[key].overdrawn),0);
+  const afterPay=bank-overdrawn;
+  const b=afterPay-bankOut,c=cash-cashOut;
   // Round each weekly allowance down so spending it every week stays in budget.
   const bw=Math.floor(b/S.weeks),cw=Math.floor(c/S.weeks);
-  return {groups,bank,cash,bankOut,cashOut,b,c,bw,cw,inc:bank+cash,total:bankOut+cashOut,left:b+c};
+  return {groups,bank,overdrawn,afterPay,cash,bankOut,cashOut,b,c,bw,cw,inc:bank+cash,total:bankOut+cashOut,left:b+c};
 }
 
 
@@ -594,7 +609,7 @@ function overview(){
   const notes=[];
   if(draw) notes.push(`Withdraw ${money(draw)} for cash bills before funding the joint account.`);
   if(deposit) notes.push(`Deposit ${money(deposit)} from the cupboard for bank bills.`);
-  if(all.left<0) notes.push(`You still need ${money(-all.left)} to cover all bills this month.`);
+  if(all.left<0) notes.push(`You still need ${money(-all.left)} to cover ${all.overdrawn?'the overdraft and ':''}all bills this month.`);
   const line=(label,n)=>`<div class="line"><span>${label}</span><strong>${money(n)}</strong></div>`;
   function account(name,p){
     return `<div class="ic"><div class="ich">${name}’s account</div><div class="icv">${money(p.bankOut)}</div>
@@ -617,17 +632,21 @@ function overview(){
     const excluded=S[k].bills.filter(skipped);
     const steps=[];
     const amt=n=>'<strong>'+money(n)+'</strong>';
-    steps.push((k==='memberA'?'Your wage puts '+amt(p.bank)+' in your account.':'Your wages of '+amt(pennies(S.memberB.basicWage))+' and Child Benefit of '+amt(pennies(S.memberB.childBenefit))+' give you '+amt(p.bank)+' in the bank.')+
+    if(p.overdrawn){
+      const incoming=k==='memberA'?'Your wage of '+amt(p.bank):'Your wages of '+amt(pennies(S.memberB.basicWage))+' and Child Benefit of '+amt(pennies(S.memberB.childBenefit));
+      steps.push('You start '+amt(p.overdrawn)+' overdrawn. '+incoming+(k==='memberA'?' brings':' bring')+' your balance to '+amt(p.afterPay)+' before bills.'+(p.bankOut?' Your bank bills total '+amt(p.bankOut)+'.':''));
+    }else steps.push((k==='memberA'?'Your wage puts '+amt(p.bank)+' in your account.':'Your wages of '+amt(pennies(S.memberB.basicWage))+' and Child Benefit of '+amt(pennies(S.memberB.childBenefit))+' give you '+amt(p.bank)+' in the bank.')+
       (p.bankOut?' You need '+amt(p.bankOut)+' for bank bills.':' You have no bank bills this month.'));
-    if(received) steps.push('You are '+amt(-p.b)+' short for bank bills. Receive '+amt(received)+' from '+other+' into your account.');
-    if(sent) steps.push('Send '+amt(sent)+' to '+other+'’s personal account for bank bills.');
+    if(received) steps.push('You are '+amt(-p.b)+' short. Receive '+amt(received)+' from '+other+' into your account.');
+    if(sent) steps.push('Send '+amt(sent)+' to '+other+'’s personal account to cover the shortfall.');
     if(k==='memberA'&&all.cash) steps.push('Put your '+amt(all.cash)+' cash commission into the shared cupboard.');
     if(k==='memberA' && deposit>put) steps.push('Leave '+amt(deposit-put)+' of the commission available for MemberB to deposit into her bank account.');
     if(k==='memberA' && draw>take) steps.push('Wait for MemberB to add '+amt(draw-take)+' to the cupboard before dividing the cash.');
-    if(put) steps.push('Take '+amt(put)+' from the cupboard and deposit it into your account for bank bills.');
+    if(put) steps.push('Take '+amt(put)+' from the cupboard and deposit it into your account to cover the shortfall.');
     if(take) steps.push('Withdraw '+amt(take)+' from your account and add it to the cupboard for cash bills.');
-    if(gap) steps.push('<span class="warning">Your bank bills are still '+money(gap)+' short. Check which payments you can adjust before paying them.</span>');
+    if(gap) steps.push('<span class="warning">Your account is still '+money(gap)+' short. Check which payments you can adjust before paying them.</span>');
     if(payJoint) steps.push('Move '+amt(payJoint)+' to the joint account. This leaves '+amt(p.bankOut)+' in your account for bills.');
+    else if(gap>p.bankOut) steps.push('Your account will still be '+amt(gap-p.bankOut)+' overdrawn before bills. Do not transfer money to the joint account.');
     else steps.push('Keep the remaining '+amt(p.bankOut-gap)+' in your account. No transfer to the joint account this month.');
     if(p.cashOut) steps.push((cupboard<all.cashOut?'Your cash bills need ':'Reserve ')+amt(p.cashOut)+(cupboard<all.cashOut?'. The cupboard is short by '+money(all.cashOut-cupboard)+' across both of you. Review the cash bills together.':' from the cupboard for your bills before filling the weekly envelopes.'));
     if(k==='memberA'&&spend) steps.push((all.cashOut?'Once you have both reserved a total of '+amt(all.cashOut)+' for bills, ':deposit?'After the bank deposits, ':'')+(all.cashOut||deposit?'divide the remaining ':'Divide ')+amt(spend)+' between the '+weeks+' weekly envelopes shown below.');
@@ -661,6 +680,7 @@ function overview(){
     <section class="wkly">
       <h2>🏦 Keep for bank bills</h2>
       <div class="ws">Direct debits and transfers for the month</div>
+      ${all.overdrawn?line('Overdrawn before payday',-all.overdrawn)+line('Bank after income',all.afterPay):''}
       <div class="ig">${account('MemberA',memberA)}${account('MemberB',memberB)}</div>
       ${cover?`<div class="ws">Move ${money(cover)} from ${from} to ${to} to help cover bills.</div>`:''}
       ${!cover && !draw && !deposit && all.b>=0 && memberA.b>=0 && memberB.b>=0?'<div class="ws">Move both remaining balances to the joint account.</div>':''}
@@ -701,7 +721,8 @@ function render(){
   <div class="hero${x.left<0?' neg':''}">
     <div class="hl">${k} · ${x.left<0?'Short this month':'Left this month'}</div>
     <div class="ha">${money(x.left)}</div>
-    <div class="hf"><span>↙ ${money(x.inc)} in</span><span>↗ ${money(x.total)} out</span></div>
+    <div class="hf"><span>↙ ${money(x.inc)} in</span><span>↗ ${money(x.total)} bills</span></div>
+    ${x.overdrawn?`<div class="hf" style="margin-top:7px">Overdrawn before payday · ${money(-x.overdrawn)}</div>`:''}
   </div>
   <div class="wkly">
     <div class="wt"><div class="wtl">📅 Weekly budget</div>
@@ -710,7 +731,7 @@ function render(){
     <div class="wa${x.bw+x.cw<0?' neg':''}">${money(x.bw+x.cw)}</div>
     <div class="ws">per week over ${S.weeks} weeks${spare && !shortages.length?' · '+spare+'p left over':''}</div>
     <table class="split"><thead><tr><th>This month</th><th>🏦 Bank</th><th>💵 Cash</th></tr></thead>
-    <tbody>${row('Income',x.bank,x.cash)}${row('Bills',x.bankOut,x.cashOut)}${row('Left',x.b,x.c)}${row('Per week',x.bw,x.cw)}</tbody></table>
+    <tbody>${row('Income',x.bank,x.cash)}${x.overdrawn?row('Overdrawn',-x.overdrawn,0)+row('Before bills',x.afterPay,x.cash):''}${row('Bills',x.bankOut,x.cashOut)}${row('Left',x.b,x.c)}${row('Per week',x.bw,x.cw)}</tbody></table>
     ${shortages.length?`<div class="warning">${shortages.join(' ')}</div>`:''}
   </div>
   <div class="${k==='memberB'?'ig3':'ig'}">${income}</div>
@@ -750,12 +771,25 @@ function qw(p,f2){
 }
 
 /* ══ SETTINGS ══ */
+function previewPay(){
+  const n=id=>pennies(document.getElementById(id).value);
+  for(const [letter,income] of [['A',n('sbb')],['B',n('ssb')+n('sscb')]]){
+    const amount=income-Math.abs(n('od'+letter));
+    const el=document.getElementById('odAfter'+letter);
+    el.className=amount<0?'warning':'ws';
+    el.textContent=(letter==='A'?'After wages':'After wages and Child Benefit')+' · '+money(amount)+' before bills';
+  }
+}
+for(const id of ['sbb','ssb','sscb','odA','odB']) document.getElementById(id).addEventListener('input',previewPay);
 function openSettings(){
   document.getElementById('sbb').value  = S.memberA.basicWage||'';
   document.getElementById('sbc').value  = S.memberA.commission||'';
   document.getElementById('ssb').value  = S.memberB.basicWage||'';
   document.getElementById('sscb').value = S.memberB.childBenefit||'';
   document.getElementById('swk').value  = S.weeks;
+  document.getElementById('odA').value=S.memberA.overdrawn||'';
+  document.getElementById('odB').value=S.memberB.overdrawn||'';
+  previewPay();
   applyTheme(S.theme);
   rbl('memberA'); rbl('memberB');
   od('ovSettings');
@@ -777,12 +811,20 @@ function rbl(k){
 
 function valid(n){return Number.isSafeInteger(Math.round(n*100)) && Math.abs(n*100-Math.round(n*100))<1e-6}
 function saveSett(){
+  for(const id of ['odA','odB']){
+    const el=document.getElementById(id);
+    if(el.validity.badInput||!valid(Number(el.value))){
+      alert('Enter the overdraft using up to two decimal places.');el.focus();return;
+    }
+  }
   for(const id of ['sbb','sbc','ssb','sscb']){
     const input=document.getElementById(id);
     if(input.validity.badInput || !valid(Number(input.value)) || Number(input.value)<0){
       alert('Enter a positive amount or zero, with up to two decimal places.'); input.focus(); return;
     }
   }
+  S.memberA.overdrawn=Math.abs(Number(document.getElementById('odA').value));
+  S.memberB.overdrawn=Math.abs(Number(document.getElementById('odB').value));
   S.memberA.basicWage    = parseFloat(document.getElementById('sbb').value)  || 0;
   S.memberA.commission   = parseFloat(document.getElementById('sbc').value)  || 0;
   S.memberB.basicWage    = parseFloat(document.getElementById('ssb').value)  || 0;
