@@ -288,9 +288,9 @@ select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 <div class="dr">
   <div class="dh"></div>
   <div class="dt">⚙️ Settings</div>
-  <div class="ds" id="saveState">Checking shared sync…</div>
+  <div class="ds" id="saveState" role="status" aria-live="polite">Checking shared sync…</div>
   <button class="btn bg" onclick="statusUI('Checking…','Checking the shared budget…');syncNow()">Sync budget now</button>
-  <div class="ss">App updates</div><div id="versionInfo" class="ds"></div><button id="checkRelease" class="btn bg" onclick="window.budgetRuntime.check(true)">Check for app updates</button>
+  <div class="ss">App updates</div><div id="versionInfo" role="status" aria-live="polite" class="ds"></div><button id="checkRelease" class="btn bg" onclick="window.budgetRuntime.check(true)">Check for app updates</button><p class="ws">Updates apply automatically after you close Settings and your changes have synced.</p>
 
   <div class="ss">🎨 Theme</div>
   <div class="tg">
@@ -497,7 +497,7 @@ async function syncNow(){
  }
 }
 function init(){
- document.getElementById('versionInfo').textContent='App release '+window.budgetRuntime.version+' · Automatic updates on';
+ document.getElementById('versionInfo').textContent='Release '+window.budgetRuntime.version+' · Automatic updates on';
  window.budgetRuntime.ready();
 
  document.querySelector('.ibtn').disabled=true;
