@@ -1,0 +1,14 @@
+import {execFileSync} from 'node:child_process';
+const run=(cmd,args)=>execFileSync(cmd,args,{stdio:'inherit'});
+const git=(...args)=>execFileSync('git',args,{encoding:'utf8'}).trim();
+if(!process.argv[2])throw Error('Supply a commit message');
+if(git('branch','--show-current')!=='main'||git('remote','get-url','origin')!=='https://github.com/sggmanufacturing/monthly-budget.git')throw Error('Unexpected release destination');
+if(git('diff','--cached','--name-only'))throw Error('Review and commit staged changes separately first');
+run('git',['fetch','origin','main']);
+if(git('rev-parse','HEAD')!==git('rev-parse','origin/main'))throw Error('Reconcile local and remote commits before releasing');
+if(!git('diff','--name-only','--','web/index.html'))throw Error('No interface changes');
+run(process.execPath,['tools/release.mjs','--sign']);
+run(process.execPath,['tools/release.mjs']);
+run('git',['add','web/index.html','release.json']);
+run('git',['commit','-m',process.argv[2],'--','web/index.html','release.json']);
+run('git',['push','origin','main']);

@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import vm from 'node:vm';
+import {execFileSync} from 'node:child_process';
+const read=path=>fs.readFileSync(path,'utf8').replaceAll('\r\n','\n');
+const html=read('web/index.html');
+if(!html.includes('budgetRuntime.ready()')||!html.includes('safeToReload')||!html.includes('</html>'))throw Error('Incomplete application');
+if(/(?:[0-9a-f]{48,}|BEGIN PRIVATE KEY|benhouse\.co\.uk|cashFunded|household-sync-|firebaseapp\.com)/i.test(html))throw Error('Private configuration detected');
+for(const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(match[1]);
+const digest=crypto.createHash('sha256').update(html).digest('hex');
+const previous=fs.existsSync('release.json')?JSON.parse(read('release.json')):{version:0};
+const signed=record=>Buffer.from('monthly-budget/2/'+record.version+'/'+record.sha256);
+const pub=read('android/public.pem');
+const verify=r=>crypto.verify('sha256',signed(r),pub,Buffer.from(r.signature,'base64'));
+if(process.argv.includes('--sign')){
+ const file=process.env.BUDGET_RELEASE_KEY||'../work/release/sign.pem';
+ const r={version:previous.version+1,sha256:digest};
+ r.signature=crypto.sign('sha256',signed(r),read(file)).toString('base64');
+ if(!verify(r))throw Error('Signing key does not match the app');
+ fs.writeFileSync('release.json',JSON.stringify(r,null,2)+'\n');
+ console.log('Signed release',r.version);
+}else if(previous.sha256!==digest||!verify(previous))throw Error('Release missing or invalid');
+else console.log('Release verified',previous.version);

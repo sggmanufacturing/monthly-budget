@@ -1,0 +1,11 @@
+*.apk
+*.pem
+*.p12
+*.jks
+*.key
+*.secret
+*.zip
+pair.json
+*backup*
+.env*
+node_modules/
