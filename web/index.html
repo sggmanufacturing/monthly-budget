@@ -236,6 +236,7 @@ select.fi{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .skipped .bra,.skipped .bea{text-decoration:line-through;color:var(--muted)}
 .skipped .skipNote{color:var(--purple);font-weight:600}
 
+.tr .to:last-child,#payOptions .option:last-child{grid-column:1/-1}
 .tr{display:grid;grid-template-columns:repeat(2,1fr)}
 .portions{padding:13px;background:var(--surf2);border-radius:12px;margin:0 0 14px}
 .portions output{display:block;margin:10px 0 14px;color:var(--teal);font-weight:600;font-size:15px}
@@ -498,13 +499,13 @@ body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
     <div class="fg"><label class="fl">Name</label><input class="fi" type="text" id="nbn" placeholder="e.g. Netflix"></div>
     <div class="fg"><label class="fl">Amount (£)</label><input class="fi" type="number" id="nba" oninput="preview('memberA')" placeholder="0.00" inputmode="decimal"></div>
     <label class="skipBox"><input type="checkbox" id="memberASkip"><span>Don't include this month<small>Automatically included again next month.</small></span></label>
-    <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="bDD" onclick="pt('memberA','dd')">Bank direct debit</button><button class="to" id="bTR" onclick="pt('memberA','tr')">Bank transfer</button><button class="to" id="bCash" onclick="pt('memberA','cash')">💵 Cash</button><button class="to" id="memberASplit" onclick="pt('memberA','split')">Cash + bank</button></div></div>
+    <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="bDD" onclick="pt('memberA','dd')">Bank direct debit</button><button class="to" id="bTR" onclick="pt('memberA','tr')">Bank transfer</button><button class="to" id="bCash" onclick="pt('memberA','cash')">💵 Cash</button><button class="to" id="memberASplit" onclick="pt('memberA','split')">Cash + bank</button><button class="to" id="bOwn" onclick="pt('memberA','own')">Transfer To Account</button></div></div>
   <div id="memberAParts" class="portions" hidden>
     <label class="fl" for="memberAPart">Pay in cash (£)</label>
     <input class="fi" id="memberAPart" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="preview('memberA')">
     <output id="memberARest" aria-live="polite"></output>
     <label class="fl" for="memberAMethod">Pay the rest by</label>
-    <select class="fi" id="memberAMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option></select>
+    <select class="fi" id="memberAMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option><option value="own">Transfer To Account</option></select>
   </div>
     <div class="btnr"><button class="btn bp" style="flex:1" onclick="ab('memberA')">Add</button><button class="btn bg" onclick="tog('memberA')">Cancel</button></div>
   </div>
@@ -516,13 +517,13 @@ body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
     <div class="fg"><label class="fl">Name</label><input class="fi" type="text" id="nsn" placeholder="e.g. Netflix"></div>
     <div class="fg"><label class="fl">Amount (£)</label><input class="fi" type="number" id="nsa" oninput="preview('memberB')" placeholder="0.00" inputmode="decimal"></div>
     <label class="skipBox"><input type="checkbox" id="memberBSkip"><span>Don't include this month<small>Automatically included again next month.</small></span></label>
-    <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="sDD" onclick="pt('memberB','dd')">Bank direct debit</button><button class="to" id="sTR" onclick="pt('memberB','tr')">Bank transfer</button><button class="to" id="sCash" onclick="pt('memberB','cash')">💵 Cash</button><button class="to" id="memberBSplit" onclick="pt('memberB','split')">Cash + bank</button></div></div>
+    <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="sDD" onclick="pt('memberB','dd')">Bank direct debit</button><button class="to" id="sTR" onclick="pt('memberB','tr')">Bank transfer</button><button class="to" id="sCash" onclick="pt('memberB','cash')">💵 Cash</button><button class="to" id="memberBSplit" onclick="pt('memberB','split')">Cash + bank</button><button class="to" id="sOwn" onclick="pt('memberB','own')">Transfer To Account</button></div></div>
   <div id="memberBParts" class="portions" hidden>
     <label class="fl" for="memberBPart">Pay in cash (£)</label>
     <input class="fi" id="memberBPart" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="preview('memberB')">
     <output id="memberBRest" aria-live="polite"></output>
     <label class="fl" for="memberBMethod">Pay the rest by</label>
-    <select class="fi" id="memberBMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option></select>
+    <select class="fi" id="memberBMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option><option value="own">Transfer To Account</option></select>
   </div>
     <div class="btnr"><button class="btn bp" style="flex:1" onclick="ab('memberB')">Add</button><button class="btn bg" onclick="tog('memberB')">Cancel</button></div>
   </div>
@@ -544,13 +545,13 @@ body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
   <div class="fg"><label class="fl">Name</label><input class="fi" type="text" id="en"></div>
   <div class="fg"><label class="fl">Amount (£)</label><input class="fi" type="number" id="ea" oninput="preview('edit')" inputmode="decimal"></div>
     <label class="skipBox"><input type="checkbox" id="editSkip"><span>Don't include this month<small>Automatically included again next month.</small></span></label>
-  <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="eDD" onclick="etp('dd')">Bank direct debit</button><button class="to" id="eTR" onclick="etp('tr')">Bank transfer</button><button class="to" id="eCash" onclick="etp('cash')">💵 Cash</button><button class="to" id="editSplit" onclick="etp('split')">Cash + bank</button></div></div>
+  <div class="fg"><label class="fl">Payment method</label><div class="tr"><button class="to on" id="eDD" onclick="etp('dd')">Bank direct debit</button><button class="to" id="eTR" onclick="etp('tr')">Bank transfer</button><button class="to" id="eCash" onclick="etp('cash')">💵 Cash</button><button class="to" id="editSplit" onclick="etp('split')">Cash + bank</button><button class="to" id="eOwn" onclick="etp('own')">Transfer To Account</button></div></div>
   <div id="editParts" class="portions" hidden>
     <label class="fl" for="editPart">Pay in cash (£)</label>
     <input class="fi" id="editPart" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="preview('edit')">
     <output id="editRest" aria-live="polite"></output>
     <label class="fl" for="editMethod">Pay the rest by</label>
-    <select class="fi" id="editMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option></select>
+    <select class="fi" id="editMethod"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option><option value="own">Transfer To Account</option></select>
   </div>
   <div class="btnr"><button class="btn bp" style="flex:1" onclick="se()">Save</button><button class="btn bg" onclick="cd('ovEdit')">Cancel</button></div>
   <div style="height:8px"></div>
@@ -587,6 +588,7 @@ let S = {
   loaded:false,
   ddo:{ memberA:true, memberB:true, combined:true },
   casho:{ memberA:true, memberB:true, combined:true },
+  ownOpen:{ memberA:true, memberB:true, combined:true },
   tro:{ memberA:true, memberB:true, combined:true },
   nt:{ memberA:'dd', memberB:'dd' },
   ec:null
@@ -794,21 +796,21 @@ function envelopes(){
 }
 function billRow(k,j,who=false,onlyCash=false){
  const b=S[k].bills[j],a=parts(b),skip=skipped(b);
- const method=a.mixed?fmt(a.cash)+' cash · '+fmt(a.bank)+' bank':b.type==='cash'?'Cash':b.type==='tr'?'Bank transfer':'Direct debit';
+ const method=a.mixed?fmt(a.cash)+' cash · '+fmt(a.bank)+' '+bankLabel(b.type):b.type==='cash'?'Cash':bankLabel(b.type);
  const sub=(who?cap(k)+' · ':'')+(skip?'Returns next month':onlyCash?(a.mixed?'Cash share of '+fmt(pennies(b.amt)):'Cash'):method);
  const symbol=/petrol|fuel/i.test(b.name)?'fuel':/food|grocer/i.test(b.name)?'shopping-cart':/rent|mortgage/i.test(b.name)?'house':a.cash?'banknote':'landmark';
  return row(symbol,safe(b.name),skip?'<s>'+f(b.amt)+'</s>':onlyCash?fmt(a.cash):f(b.amt),sub+(!skip&&billStatus(b)?'<br>'+billStatus(b):''),"reader.edit('"+k+"',"+j+")",skip?'blue':a.mixed?'amber':a.cash?'violet':'');
 }
 function billList(){
  const keys=filter==='combined'?names:[filter];
- const groups=['Split payments','Direct debits','Bank transfers','Cash only','Excluded this month'].map(title=>({title,total:0,items:[]}));
+ const groups=['Split payments','Direct debits','Bank transfers','Transfer To Account','Cash only','Excluded this month'].map(title=>({title,total:0,items:[]}));
  for(const k of keys)S[k].bills.forEach((b,j)=>{
-   const a=parts(b),g=groups[skipped(b)?4:a.mixed?0:a.cash?3:b.type==='tr'?2:1];
+   const a=parts(b),g=groups[skipped(b)?5:a.mixed?0:a.cash?4:b.type==='own'?3:b.type==='tr'?2:1];
    g.items.push(billRow(k,j,keys.length>1));g.total+=pennies(b.amt);
  });
  return group([...names,'combined'],filter,k=>"reader.bills('"+k+"')")+
  '<footer>'+keys.map(k=>btn(keys.length===1?'Add bill':'Add for '+cap(k),"reader.edit('"+k+"',-1)",'primary')).join('')+'</footer>'+
- (groups.some(g=>g.items.length)?groups.map((g,j)=>g.items.length?section(g.title,j===4?'':fmt(g.total))+card(g.items.join(''),false):'').join(''):'<div class="notice">No bills yet.</div>');
+ (groups.some(g=>g.items.length)?groups.map((g,j)=>g.items.length?section(g.title,j===5?'':fmt(g.total))+card(g.items.join(''),false):'').join(''):'<div class="notice">No bills yet.</div>');
 }
 function settings(){
  const example=fmt(calc('combined').bw+calc('combined').cw);
@@ -842,17 +844,17 @@ function editor(){
  field('price','Total amount',b?.amt,'bill',true)+dateField('readerDay',b)+
  '<label>How will you pay?</label><div class="options" id="payOptions"></div>'+
  '<div id="fraction">'+field('fractionAmount','Cash amount',b&&parts(b).mixed?b.cashPart:0,'bill',true)+
- '<div class="notice flex">From the bank <b id="remainder"></b></div><label for="payBy">Bank payment method</label><select id="payBy" class="input"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option></select></div>'+
+ '<div class="notice flex">From the bank <b id="remainder"></b></div><label for="payBy">Bank payment method</label><select id="payBy" class="input"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option><option value="own">Transfer To Account</option></select></div>'+
  card('<label class="box" style="margin:0"><input type="checkbox" id="skipNow" '+(b&&skipped(b)?'checked':'')+'><span>Don’t include this month<small class="sub">Included again next month</small></span></label>')+
  controls('reader.submit()','reader.back()',j===-1?'Add bill':'Save changes')+(b?btn('Delete bill','reader.remove()','danger'):'');
 }
 function selectMethod(t){
  draft.method=t;
  byId('payTag').textContent=t==='split'?'Split payment':t==='cash'?'Cash':'Bank';
- byId('payOptions').innerHTML=Object.entries({dd:'Direct debit',tr:'Bank transfer',cash:'Cash',split:'Cash + bank'}).map(([v,l])=>btn((v===t?i('check')+' ':'')+l,"reader.method('"+v+"')",'option '+(v===t?'on':''),'aria-pressed="'+(v===t)+'"')).join('');
+ byId('payOptions').innerHTML=Object.entries({dd:'Direct debit',tr:'Bank transfer',cash:'Cash',split:'Cash + bank',own:'Transfer To Account'}).map(([v,l])=>btn((v===t?i('check')+' ':'')+l,"reader.method('"+v+"')",'option '+(v===t?'on':''),'aria-pressed="'+(v===t)+'"')).join('');
  byId('fraction').hidden=t!=='split';
  byId('fractionAmount').disabled=t!=='split';
- if(t==='dd'||t==='tr')byId('payBy').value=t;
+ if(isBankMethod(t))byId('payBy').value=t;
  preview();
 }
 const number=id=>Number(byId(id).value);
@@ -919,7 +921,7 @@ function show(which,returning=false){
  sheet.scrollTop=0;
  if(which==='edit'){
   const b=S[draft.k].bills[draft.j];byId('billName').value=b?.name||'';
-  byId('payBy').value=b?.type==='dd'?'dd':'tr';selectMethod(draft.method);
+  byId('payBy').value=isBankMethod(b?.type)?b.type:'tr';selectMethod(draft.method);
  }
  preview();status();
 }
@@ -979,6 +981,8 @@ function monthKey(){
 function skipped(b){return b.skipMonth===monthKey()}
 function skipNote(b){return skipped(b)?'<span class="skipNote">Excluded this month</span>':''}
 
+function isBankMethod(t){return ['dd','tr','own'].includes(t)}
+function bankLabel(t){return t==='own'?'Transfer To Account':t==='tr'?'Bank transfer':'Direct debit'}
 function parts(b){
   const total=pennies(b.amt);
   const cash=b.type==='cash'?total:Math.max(0,Math.min(total,pennies(b.cashPart)));
@@ -998,7 +1002,7 @@ function mode(k,t){
   document.getElementById(k+'Split').classList.toggle('on',t==='split');
   document.getElementById(k+'Parts').hidden=t!=='split';
   if(t==='split') preview(k);
-  else if(t==='tr'||t==='dd') document.getElementById(k+'Method').value=t;
+  else if(isBankMethod(t)) document.getElementById(k+'Method').value=t;
 }
 function payment(k,t){
   if(t!=='split') return {type:t,cashPart:0};
@@ -1012,7 +1016,7 @@ function calc(k){
   const bank=people.reduce((sum,key)=>sum+pennies(S[key].basicWage)+pennies(S[key].childBenefit),0);
   const cash=people.includes('memberA')?pennies(S.memberA.commission):0;
   const groups=[
-    ['cash','💵','Cash bills'],['dd','🔄','Bank · Direct debits'],['tr','📤','Bank · Transfers']
+    ['cash','💵','Cash bills'],['dd','🔄','Bank · Direct debits'],['tr','📤','Bank · Transfers'],['own','🏦','Transfer To Account']
   ].map(([type,icon,label])=>{
     const items=bills.flatMap(b=>{
       const {cash,bank,mixed}=parts(b);
@@ -1021,7 +1025,7 @@ function calc(k){
     });
     return {type,icon,label,items,total:items.filter(b=>!skipped(b)).reduce((sum,b)=>sum+b.portion,0)};
   });
-  const cashOut=groups[0].total,bankOut=groups[1].total+groups[2].total;
+  const cashOut=groups[0].total,bankOut=groups.slice(1).reduce((sum,g)=>sum+g.total,0);
   const overdrawn=people.reduce((sum,key)=>sum+pennies(S[key].overdrawn),0);
   const afterPay=bank-overdrawn;
   const b=afterPay-bankOut,c=cash-cashOut;
@@ -1087,10 +1091,10 @@ function overview(forReader=false){
     if(k==='memberA'&&spend) steps.push((all.cashOut?'Once you have both reserved a total of '+amt(all.cashOut)+' for bills, ':deposit?'After the bank deposits, ':'')+(all.cashOut||deposit?'divide the remaining ':'Divide ')+amt(spend)+' between the '+weeks+' weekly envelopes shown below.');
     const splitBills=bills.filter(b=>parts(b).mixed).map(b=>{
       const a=parts(b);
-      return `<div class="mix"><strong>${safe(b.name)} · ${f(b.amt)}</strong>Use ${money(a.cash)} from your reserved cash and ${b.type==='dd'?'leave '+money(a.bank)+' in your account for the direct debit':'pay the remaining '+money(a.bank)+' by bank transfer'}.</div>`;
+      return `<div class="mix"><strong>${safe(b.name)} · ${f(b.amt)}</strong>Use ${money(a.cash)} from your reserved cash and ${b.type==='own'?'move the remaining '+money(a.bank)+' to your separate account':b.type==='dd'?'leave '+money(a.bank)+' in your account for the direct debit':'pay the remaining '+money(a.bank)+' by bank transfer'}.</div>`;
     }).join('');
     const list=bills.filter(b=>!parts(b).mixed).map(b=>{
-      const how=b.type==='cash'?'Pay '+f(b.amt)+' from your reserved cash.':b.type==='tr'?'Transfer '+f(b.amt)+' from your account.':'Keep '+f(b.amt)+' in your account for the direct debit.';
+      const how=b.type==='own'?'Move '+f(b.amt)+' to your separate account for this bill.':b.type==='cash'?'Pay '+f(b.amt)+' from your reserved cash.':b.type==='tr'?'Transfer '+f(b.amt)+' from your account.':'Keep '+f(b.amt)+' in your account for the direct debit.';
       return `<div class="payment"><strong>${safe(b.name)}</strong> · ${how}</div>`;
     }).join('');
     if(forReader){
@@ -1183,7 +1187,7 @@ function render(){
   ${x.groups.map(g=>rSectR(k,g.type,g.icon,g.label,g.items,g.total,k==='combined')).join('')}`;
 }
 
-function sections(t){return t==='cash'?S.casho:t==='dd'?S.ddo:S.tro}
+function sections(t){return t==='cash'?S.casho:t==='dd'?S.ddo:t==='own'?S.ownOpen:S.tro}
 function rSectR(k,t,ic,lb,bl,tot,who){
   const open=sections(t)[k];
   return `<div class="bs">
@@ -1246,7 +1250,7 @@ function rbl(k){
   if(!bills.length){ el.innerHTML='<div style="color:var(--muted);font-size:13px;padding:4px 0 10px">No bills yet</div>'; return; }
   el.innerHTML=bills.map((b,i)=>`
     <div class="ber${skipped(b)?' skipped':''}">
-      <div class="bei"><div class="memberA2">${safe(b.name)}</div><div class="bem"><span class="tag ${b.type==='cash'?'tcash':b.type==='dd'?'tdd':'ttr'}">${parts(b).mixed?'Cash + bank':b.type==='cash'?'💵 Cash':b.type==='dd'?'Bank DD':'Bank transfer'}</span>${paymentNote(b)}${skipNote(b)}</div></div>
+      <div class="bei"><div class="memberA2">${safe(b.name)}</div><div class="bem"><span class="tag ${b.type==='cash'?'tcash':b.type==='dd'?'tdd':'ttr'}">${parts(b).mixed?'Cash + '+bankLabel(b.type):b.type==='cash'?'💵 Cash':b.type==='dd'?'Bank DD':bankLabel(b.type)}</span>${paymentNote(b)}${skipNote(b)}</div></div>
       <div class="bea">${f(b.amt)}</div>
       <button class="bse" onclick="oeb('${k}',${i})">Edit</button>
       <button class="bsd" onclick="db2('${k}',${i})">✕</button>
@@ -1284,6 +1288,7 @@ function pt(k,t){
   document.getElementById(k==='memberA'?'bCash':'sCash').classList.toggle('on',t==='cash');
   document.getElementById(k==='memberA'?'bDD':'sDD').className='to'+(t==='dd'?' on':'');
   document.getElementById(k==='memberA'?'bTR':'sTR').className='to'+(t==='tr'?' on':'');
+  document.getElementById(k==='memberA'?'bOwn':'sOwn').className='to'+(t==='own'?' on':'');
 }
 function ab(k){
   const nm=document.getElementById(k==='memberA'?'nbn':'nsn').value.trim();
@@ -1310,7 +1315,7 @@ function oeb(k,i){
   document.getElementById('editSkip').checked=skipped(b);
   byId('editDay').value=b.dueDay||0;
   document.getElementById('editPart').value=parts(b).mixed?b.cashPart:'';
-  document.getElementById('editMethod').value=b.type==='dd'?'dd':'tr';
+  document.getElementById('editMethod').value=isBankMethod(b.type)?b.type:'tr';
   etp(parts(b).mixed?'split':b.type);
   document.getElementById('ebg').textContent='👤 '+(k==='memberA'?'MemberA':'MemberB');
   od('ovEdit');
@@ -1321,6 +1326,7 @@ function etp(t){
   document.getElementById('eCash').classList.toggle('on',t==='cash');
   document.getElementById('eDD').className='to'+(t==='dd'?' on':'');
   document.getElementById('eTR').className='to'+(t==='tr'?' on':'');
+  document.getElementById('eOwn').className='to'+(t==='own'?' on':'');
 }
 function se(){
   if(!S.ec) return;
@@ -1554,7 +1560,7 @@ function summaryCheck(m){
  const label=e.paid?'Paid':!e.day?'No date · reserve now':e.day<m.now.getDate()?'Past due · '+dateText(e.date):dueLabel(e.bill);
  const args="'"+e.owner+"',"+e.index+",'"+e.part+"'";
  return `<div class="cfAccount"><div class="cfLine"><b>${safe(e.bill.name)}</b><strong>${money(e.amount)}</strong></div>
- <small>${cap(e.owner)} · ${e.part==='cash'?'Cash':e.bill.type==='dd'?'Direct debit':'Bank transfer'} · ${label}</small>
+ <small>${cap(e.owner)} · ${e.part==='cash'?'Cash':bankLabel(e.bill.type)} · ${label}</small>
  ${e.after!=null?'<small class="'+(e.after<0?'warnText':'')+'">After payment · '+money(e.after)+'</small>':''}
  <div class="cfLine"><button class="cfLink" onclick="changeDay(${args})">${e.day?'Edit date':'Set date'}</button><button class="cfLink" onclick="changePaid(${args})">${e.paid?'Undo paid':'Mark paid'}</button></div></div>`;
  };
@@ -1623,7 +1629,7 @@ function personalBalance(k){
  const bankRow=e=>{
   const args="'"+e.owner+"',"+e.index+",'"+e.part+"'";
   const label=e.paid?'Paid':!e.day?'No date':e.day<m.now.getDate()?'Past due':e.day===m.now.getDate()?'Today':dateText(e.date);
-  const method=e.part==='cash'?'Cash':e.bill.type==='dd'?'Direct debit':'Bank transfer';
+  const method=e.part==='cash'?'Cash':bankLabel(e.bill.type);
   const when=e.date?dateText(e.date):'Reserve now';
   const dateButton=`<button class="cfLink" onclick="overviewPayment('date',${args})">${e.day?(label===when?label:label+' · '+when):'Set date'} ✎</button>`;
   return `<div class="cfAccount">
