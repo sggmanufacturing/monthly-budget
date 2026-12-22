@@ -1371,11 +1371,12 @@ function dueLabel(b){
 function dueOptions(day=0){
  return '<option value="0">No date set</option>'+Array.from({length:31},(_,i)=>{
   const n=i+1;
-  return '<option value="'+n+'" '+(day===n?'selected':'')+'>'+n+' · '+dateText(dueDate({dueDay:n}))+'</option>';
+  const suffix=n>=11&&n<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+  return '<option value="'+n+'" '+(day===n?'selected':'')+'>'+n+suffix+'</option>';
  }).join('');
 }
 function dateField(id,b){
- return '<div class="dueEntry"><label for="'+id+'">Monthly due date</label><select id="'+id+'">'+dueOptions(b?.dueDay)+'</select><small>Repeats on this day, or the last day of shorter months.</small></div>';
+ return '<div class="dueEntry"><label for="'+id+'">Day of the month</label><select id="'+id+'">'+dueOptions(b?.dueDay)+'</select><small>Repeats on this day, or the last day of shorter months.</small></div>';
 }
 function billStatus(b,part){
  const p=parts(b),bank=p.bank>0&&part!=='cash',cash=p.cash>0&&part!=='bank';
@@ -1599,7 +1600,7 @@ function drawCheck(view,retain=false){
  if(currentView==='summary'&&view!=='summary')backY=panel.scrollTop;
  const y=retain?(currentView==='summary'?panel.scrollTop:backY):0;
  currentView=view;checkDay=monthKey();
- panel.innerHTML=checkHeader({summary:'Bill check',balances:'Current Bank Balance',date:'Monthly due date',paid:'Payment status',single:'Current Bank Balance'}[view],view!=='summary'&&!directAction)+
+ panel.innerHTML=checkHeader({summary:'Bill check',balances:'Current Bank Balance',date:'Day of the month',paid:'Payment status',single:'Current Bank Balance'}[view],view!=='summary'&&!directAction)+
  '<div class="cfContent">'+(view==='summary'?summaryCheck(m):view==='balances'?balancesForm(m):view==='single'?singleBalance(m):paymentForm(m,view))+'</div>';
  panel.scrollTop=y;
 }
