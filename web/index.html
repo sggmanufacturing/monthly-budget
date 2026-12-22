@@ -356,6 +356,61 @@ button{touch-action:manipulation}
 main{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 @media(max-width:369px){.brand{display:none}.tabs{padding-inline:5px;gap:0}.tabs button{padding-inline:3px}.row{gap:6px}.row strong{font-size:15px}.hero{padding:16px 13px}.flag{font-size:13px}.flag svg{display:none}header strong{font-size:17px}.choice .flex{font-size:15px}.choice .mini b{font-size:16px}.choice .flex{gap:3px}td,th{font-size:14px}.row .icon{width:30px}}
 </style>
+<style>
+.bot{display:none!important}
+.cfPersonal details summary,.cfContent summary{cursor:pointer;font-weight:650}
+.cfPersonal .cfAlert p,.cfPersonal .cfGood p,.cfPersonal .cfAlert .warnText,.cfPersonal .cfGood .warnText{color:inherit!important}
+.cfPersonal .cfAccount .cfAfter{margin:2px 0 5px}
+.cfPersonal .cfAccount small{margin:2px 0 0}
+body #balancePanel,body #news5{display:none;position:fixed;inset:0;z-index:900;box-sizing:border-box;text-align:left;overflow:auto;overscroll-behavior:contain;align-items:initial}
+body #balancePanel.open,body #news5.open{display:block}
+body #balancePanel,body #news5 .cfContent,.cfPersonal,.cfSwitch,.liveCard{--cf-bg:var(--surf,#fff);--cf-fg:var(--text,#142b3f);--cf-sub:var(--dim,#44586a);--cf-line:var(--border2,#d6e1e4);--cf-accent:var(--teal,#00685d);color:var(--cf-fg);background:var(--cf-bg);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+body #balancePanel{max-width:570px;margin:auto;backdrop-filter:none;box-shadow:0 0 0 120vw #03162977}
+body #news5{background:#081424a8;padding:14px;backdrop-filter:blur(4px);z-index:950}
+body #news5 .cfContent{max-width:435px;margin:7vh auto 0;border-radius:22px;padding:22px}
+body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
+.cfPersonal{padding:4px 12px 18px;border-radius:18px;border:1px solid var(--cf-line)}
+.cfContent{padding:16px 16px 40px}
+.cfTop,.cfLine,.cfTabs,.cfField span,.liveCard>span{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.cfTop{position:sticky;top:0;z-index:3;background:var(--cf-bg);padding:8px 12px;border-bottom:1px solid var(--cf-line)}
+.cfTop h2,#news5 h2{font-size:20px;font-weight:750;letter-spacing:-.4px;margin:0}
+.cfPersonal h3,.cfContent h3{font-size:18px;font-weight:740;margin:14px 0 7px;letter-spacing:-.4px}
+.cfContent p,.cfPersonal p{font:inherit;color:var(--cf-sub);margin:6px 0 12px}
+.cfContent li,.cfPersonal li{margin-bottom:9px}
+.cfContent ol,.cfPersonal ol{padding-left:23px;margin:10px 0}
+.cfContent small,.cfPersonal small,.liveCard small,.dueEntry small{display:block;font-size:14px;color:var(--cf-sub);margin-top:4px}
+.cfAccount{padding:13px 12px}.cfAccount+.cfAccount{border-top:1px solid var(--cf-line)}
+.cfBox{border:1px solid var(--cf-line);border-radius:16px;overflow:hidden;margin:12px 0}
+.cfLine>*{min-width:0}.cfLine strong,.cfLine b:last-child{white-space:nowrap}
+.cfTabs{background:var(--surf2,#e4ebef);padding:4px;gap:3px;border-radius:14px;margin:12px 0}
+.cfTabs.cfSwitch{margin:0 0 14px}.cfSwitch button:first-child{flex:1.65}
+.cfTabs button,.cfTop button,.cfLink,.cfField button,.cfNow button,.cfPrimary{font:inherit;font-weight:670;background:none;border:0;color:var(--cf-accent);padding:6px 2px;min-height:44px;cursor:pointer;text-align:center}
+.cfTabs button{color:var(--cf-fg);flex:1;border-radius:10px;font-size:15px}
+.cfTabs button.active,.cfPrimary{background:#006c60;color:#fff}
+.cfPrimary{width:100%;border-radius:13px;padding:13px;margin:12px 0 6px}
+.cfTop button:first-child{font-size:28px;line-height:1;width:40px}
+.cfContent .cfTop button,.cfLink{font-size:15px}
+.cfField,.dueEntry label{display:block;font-size:16px;font-weight:650;margin:13px 0 7px}
+.cfField small,.dueEntry small{font-weight:400}
+.cfField span,.dueEntry select{width:100%;font:inherit;background:var(--surf2,#f5f8fa);border:1px solid var(--border2,#9aafbc);border-radius:12px;padding:11px;color:inherit;min-height:52px;margin:6px 0}
+.cfField span:focus-within{outline:2px solid var(--cf-accent)}
+.cfField input{width:100%;min-width:0;background:none;border:none;outline:none;color:inherit;font:inherit;font-size:19px}
+.cfField button{font-size:21px;min-width:44px;min-height:34px;padding:0}
+.dueEntry{margin:12px 0;font-size:16px;color:inherit}.dueEntry small{color:var(--dim,#475969)}
+.cfAlert,.cfGood{font-size:15px;padding:12px;border-radius:12px;margin:10px 0;background:#fff0df;color:#823807}
+.cfGood{background:#def4ed;color:#005b51}
+.warnText{color:var(--red,#b02a40)!important}.cfTeal,.liveCard b{color:var(--cf-accent)}
+.cfAfter{font-size:15px;background:var(--surf2,#edf4f6);margin:9px 0 3px;padding:8px;border-radius:9px}
+.cfNow{background:linear-gradient(110deg,#112c43,#114e54);color:white;padding:12px 15px 15px;border-radius:16px;margin:8px 0 14px}
+.cfNow small{color:#d5eeed;margin:0 0 12px}
+.cfNow button{background:#e1f5ed;color:#006051;font-size:14px;padding:8px 10px;border-radius:10px;min-height:40px}
+.cfNow .cfLine+.cfLine{border-top:1px solid #ffffff33;margin-top:8px;padding-top:8px}
+.cfBig{font-size:32px;font-weight:760;letter-spacing:-1px}
+.liveCard{cursor:pointer;display:block;text-align:left;width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--cf-line);margin:13px 0}
+.liveCard span{font-weight:680}.liveCard strong{display:block;font-size:16px;margin-top:4px}
+#news5 .cfLink{width:100%}
+@media(max-width:360px){.cfPersonal{padding:3px 9px 14px}.cfContent{padding:13px}.cfTop h2{font-size:17px}.cfTabs button{font-size:14px}.cfNow .cfLine{font-size:15px}.cfLine{gap:6px}.cfNow{padding:11px}.cfAccount{padding:11px 9px}.cfField button{min-width:36px}}
+</style>
 </head>
 <body>
 <div id="reader"><div id="readPage"></div><div id="readSheet" class="ov" role="dialog" aria-modal="true"></div></div>
@@ -392,6 +447,8 @@ main{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 <div class="dr">
   <div class="dh"></div>
   <div class="dt">⚙️ Settings</div>
+  <button class="btn bg" style="width:100%" onclick="openCheck(true)">Current Bank Balance</button>
+  <button class="btn bg" style="width:100%;margin-top:9px" onclick="showNews()">What’s new</button>
   <div class="ss">Reading style · This phone</div>
   <button class="btn bp" style="width:100%;margin-bottom:10px" onclick="useReading(true)">New Theme</button>
   <p class="ds">Try larger text and a clearer layout. Choose Original in Settings to switch back.</p>
@@ -502,6 +559,17 @@ main{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 </div>
 </div>
 
+<div class="ov" id="balancePanel" role="dialog" aria-modal="true" aria-label="Bill check"></div>
+<div class="ov" id="news5" role="dialog" aria-modal="true" aria-labelledby="newsTitle"><div class="cfContent">
+<small>MONTHLY BUDGET · RELEASE 5</small>
+<h2 id="newsTitle">What’s new</h2>
+<p><b>Overview now has a tab for each of you.</b> Choose MemberA or MemberB, enter your Current Balance and see what will be left after each bank payment.</p>
+<p><b>Add monthly due dates.</b> Mark bills already reflected in your balance as paid. Split payments track bank and cash separately.</p>
+<p><b>Spot a shortfall early.</b> The bill check suggests how to cover it using available cash or transfers after protecting other bills.</p>
+<p>Balances are entered manually. Nothing moves money or connects to your bank.</p>
+<button id="startCheck" class="cfPrimary" onclick="dismissNews(true)">Enter balances</button>
+<button class="cfLink" onclick="dismissNews(false)">Got it</button>
+</div></div>
 <script>
 const PHONE_BACKUP={weeks:4,theme:'dark',memberA:{bills:[]},memberB:{bills:[]}};
 const THEMES = {
@@ -554,6 +622,8 @@ function display(value){
  document.querySelector('.ibtn').disabled=false;
  if(reading){byId('originalCSS').media='not all';byId('newCSS').media='all'}
  applyTheme(S.theme); render();
+ if(byId('balancePanel').classList.contains('open')&&currentView==='summary')drawCheck('summary',true);
+ whatsNew();
 }
 function persist(){
  try{localStorage.setItem(cacheKey,JSON.stringify({rev,base,current:exp()}))}
@@ -564,7 +634,7 @@ function mergeChanges(before,mine,remote){
  function choose(b,m,r,label){
    if(same(b,m)||same(m,r))return r;
    if(same(b,r))return m;
-   const describe=x=>x===undefined?'deleted':typeof x==='object'?x.name+' '+f(x.amt)+' · '+x.type+' · cash '+money(parts(x).cash)+(skipped(x)?' · excluded':''):String(x);
+   const describe=x=>x===undefined?'deleted':x===null?'not entered':typeof x==='object'&&'amount' in x?money(x.amount):typeof x==='object'?x.name+' '+f(x.amt)+' · '+x.type+' · cash '+money(parts(x).cash)+(skipped(x)?' · excluded':''):String(x);
    return confirm('Both phones changed '+label+'.\nThis phone · '+describe(m)+'\nShared · '+describe(r)+'\n\nOK keeps this phone’s change. Cancel keeps the shared change.')?m:r;
  }
  for(const field of ['weeks','theme'])result[field]=choose(before[field],mine[field],remote[field],field);
@@ -572,9 +642,23 @@ function mergeChanges(before,mine,remote){
   for(const field of ['basicWage','overdrawn',k==='memberA'?'commission':'childBenefit']){
    result[k][field]=choose(before[k][field],mine[k][field],remote[k][field],cap(k)+' '+field);
   }
+  for(const field of ['bankNow','cashNow','jointNow']){
+    const value=choose(before[k][field],mine[k][field],remote[k][field],field==='bankNow'?cap(k)+' balance':field==='cashNow'?'cupboard cash':'joint funds');
+    if(value!==undefined)result[k][field]=value;
+  }
   const maps=[before,mine,remote].map(x=>new Map(x[k].bills.map(b=>[b.id,b])));
   const ids=new Set([...maps[2].keys(),...maps[1].keys()]);
-  result[k].bills=Array.from(ids,id=>choose(...maps.map(m=>m.get(id)),cap(k)+' · '+(maps[1].get(id)||maps[2].get(id)).name)).filter(Boolean);
+  result[k].bills=Array.from(ids,id=>{
+    const [a,b,c]=maps.map(m=>m.get(id)),label=cap(k)+' · '+(b||c).name;
+    if(!a||!b||!c||same(a,b)||same(a,c)||same(b,c))return choose(a,b,c,label);
+    const core=({dueDay,paidBank,paidCash,...item})=>item;
+    const saved={...choose(core(a),core(b),core(c),label)};
+    for(const f of ['dueDay','paidBank','paidCash']){
+      const v=choose(a[f],b[f],c[f],label+' · '+f);
+      if(v!==undefined)saved[f]=v;
+    }
+    return saved;
+  }).filter(Boolean);
  }
  return result;
 }
@@ -601,7 +685,7 @@ async function syncNow(){
    rev=packet.rev;base=snapshot;persist();
   }else if(packet.rev!==rev){
    const newer=await unseal(packet.body);
-   if(S.loaded&&(reading?reader.editing():document.querySelector('.ov.open'))){
+   if(S.loaded&&((byId('balancePanel').classList.contains('open')&&currentView!=='summary')||(reading?reader.editing():document.querySelector('#ovSettings.open,#ovEdit.open')))){
      statusUI('Update waiting','Save or close this form to load the latest shared changes.');delay=1500;return;
    }
    const merged=base?mergeChanges(base,exp(),newer):newer;
@@ -631,7 +715,8 @@ function useReading(next){
  document.getElementById('originalCSS').media=next?'not all':'all';
  document.getElementById('newCSS').media=next?'all':'not all';
  applyTheme(S.theme);
- if(!next)sw(S.tab);else reader.start();
+ if(!next){byId('readPage').replaceChildren();byId('readSheet').replaceChildren();sw(S.tab)}
+ else{byId('main').replaceChildren();reader.start()}
  scrollTo(0,0);later(50);
 }
 const reader=(()=>{
@@ -678,10 +763,11 @@ function budget(k){
  return hero(weekly<0?'Short per week':'Left per week',weekly,x.bw,x.cw,undefined,undefined,true)+
  card('<div class="flex"><h2>'+(x.left<0?'Short':'Left')+' this month</h2><h2 class="'+(x.left<0?'negative':'positive')+'">'+fmt(x.left)+'</h2></div><table><tr><th></th><th>Bank</th><th>Cash</th></tr>'+tr('Income',x.bank,x.cash)+(x.overdrawn?tr('Overdrawn',-x.overdrawn,null):'')+tr('Bills',-x.bankOut,-x.cashOut)+tr('Left',x.b,x.c)+'</table>'+
  (shortage.length?'<div class="alert">'+shortage.join(' ')+' '+btn('See payday plan',"reader.tab(\'overview\')")+'</div>':spare?'<p class="sub">'+spare+'p left after rounding weekly amounts.</p>':''))+
- section('Income',btn('Edit '+i('pencil'),inc))+card(income,false)+section('Bills',btn('View all '+arrow,bills))+
+ liveCard(k)+section('Income',btn('Edit '+i('pencil'),inc))+card(income,false)+section('Bills',btn('View all '+arrow,bills))+
  card(row('landmark','Bank bills',fmt(x.bankOut),'',bills)+row('banknote','Cash bills',fmt(x.cashOut),'',bills,'violet'),false)+section('Weeks this month')+segment();
 }
 function payday(){
+ if(overviewMode!=='plan')return overviewTabs()+personalBalance(overviewMode);
  const o=overview(true),a=o.plans[plan],p=calc(plan);
  const number=(j,title,desc)=>`<div class="item"><span class="num">${j+1}</span><div><b>${title}</b>${desc?'<p>'+desc+'</p>':''}</div></div>`;
  const steps=a.steps.map((s,j)=>{
@@ -689,11 +775,11 @@ function payday(){
    const cut=s.search(/\. [A-Z]/);
    return cut<0?number(j,s):number(j,s.slice(0,cut),s.slice(cut+2));
  }).join('');
- return hero('Joint account after bills',o.joint,o.plans.memberA.payJoint,o.plans.memberB.payJoint,['From MemberA','From MemberB'],['user','user'])+
+ return overviewTabs()+hero('Joint account after bills',o.joint,o.plans.memberA.payJoint,o.plans.memberB.payJoint,['From MemberA','From MemberB'],['user','user'])+
  '<div class="hint joint">'+fmt(Math.floor(o.joint/S.weeks))+' per week in the joint account</div>'+
  (o.notes.length?'<div class="notice">'+o.notes.join(' ')+'</div>':'')+
  card(row('mail','Cash envelopes',fmt(o.spend),fmt(Math.floor(o.spend/S.weeks))+' per week',go('cash'),'violet'),false)+
- section('Payday plan')+group(names,plan,k=>"reader.person('"+k+"')")+card(steps)+
+ liveCard('combined')+section('Payday instructions')+group(names,plan,k=>"reader.person('"+k+"')")+card(steps)+
  section('Payments')+card(row('receipt-text',cap(plan)+'’s bills',fmt(p.total),fmt(p.bankOut)+' bank · '+fmt(p.cashOut)+' cash',"reader.bills('"+plan+"')"),false)+
  (a.splitBills?card(a.splitBills):'')+(a.list?card('<details><summary>Other bill payments</summary>'+a.list+'</details>'):'')+
  (a.excluded.length?'<div class="notice">Excluded this month · '+a.excluded.map(x=>safe(x.name)).join(', ')+'</div>':'');
@@ -711,7 +797,7 @@ function billRow(k,j,who=false,onlyCash=false){
  const method=a.mixed?fmt(a.cash)+' cash · '+fmt(a.bank)+' bank':b.type==='cash'?'Cash':b.type==='tr'?'Bank transfer':'Direct debit';
  const sub=(who?cap(k)+' · ':'')+(skip?'Returns next month':onlyCash?(a.mixed?'Cash share of '+fmt(pennies(b.amt)):'Cash'):method);
  const symbol=/petrol|fuel/i.test(b.name)?'fuel':/food|grocer/i.test(b.name)?'shopping-cart':/rent|mortgage/i.test(b.name)?'house':a.cash?'banknote':'landmark';
- return row(symbol,safe(b.name),skip?'<s>'+f(b.amt)+'</s>':onlyCash?fmt(a.cash):f(b.amt),sub,"reader.edit('"+k+"',"+j+")",skip?'blue':a.mixed?'amber':a.cash?'violet':'');
+ return row(symbol,safe(b.name),skip?'<s>'+f(b.amt)+'</s>':onlyCash?fmt(a.cash):f(b.amt),sub+(!skip&&billStatus(b)?'<br>'+billStatus(b):''),"reader.edit('"+k+"',"+j+")",skip?'blue':a.mixed?'amber':a.cash?'violet':'');
 }
 function billList(){
  const keys=filter==='combined'?names:[filter];
@@ -728,9 +814,9 @@ function settings(){
  const example=fmt(calc('combined').bw+calc('combined').cw);
  const options=['Original','New Theme'].map((t,j)=>btn('<div class="mini '+(j?'':'old')+'"><span>Left per week</span><b>'+example+'</b></div><div class="flex">'+t+i(j?'circle-check':'circle')+'</div>',j?'reader.close()':'useReading(false)','choice '+(j?'on':''),'aria-pressed="'+!!j+'"')).join('');
  return '<h2>Reading style</h2><p>Choose a look for this phone.</p><div class="options" style="margin-top:14px">'+options+'</div>'+
- section('Budget')+card(row('briefcase-business','Income','','Wages, commission and benefits',go('income'))+row('landmark','Overdrawn',fmt(calc('combined').overdrawn),'Before payday',go('overdraft'),'amber')+
+ section('Budget')+card(row('landmark','Current Bank Balance','','Check remaining bills','openCheck(true)','blue')+row('briefcase-business','Income','','Wages, commission and benefits',go('income'))+row('landmark','Overdrawn',fmt(calc('combined').overdrawn),'Before payday',go('overdraft'),'amber')+
  row('calendar-days','Weeks this month',S.weeks,'',go('weeks'),'blue')+row('receipt-text','Manage bills','','Add, edit or exclude bills',"reader.bills('memberA')",'violet'),false)+
- section('Sync and updates')+card(row('cloud-check','Shared budget','<span id="settingsSync"></span>','',go('sync'))+row('refresh-cw','App updates','','Automatic updates on',go('sync'),'blue'),false)+
+ section('Sync and updates')+card(row('cloud-check','Shared budget','<span id="settingsSync"></span>','',go('sync'))+row('refresh-cw','App updates','','Automatic updates on',go('sync'),'blue')+row('mail','What’s new','','Release 5','showNews()'),false)+
  '<footer>'+btn('Done','reader.close()','primary')+'</footer>';
 }
 function syncScreen(){
@@ -753,7 +839,7 @@ function editor(){
  const {k,j,method}=draft,b=S[k].bills[j];
  return '<div class="flex"><h2>'+cap(k)+'’s bills</h2><span id="payTag" class="chip"></span></div>'+
  '<label for="billName">Bill name</label><input id="billName" type="text" class="input" autocomplete="off" required>'+
- field('price','Total amount',b?.amt,'bill',true)+
+ field('price','Total amount',b?.amt,'bill',true)+dateField('readerDay',b)+
  '<label>How will you pay?</label><div class="options" id="payOptions"></div>'+
  '<div id="fraction">'+field('fractionAmount','Cash amount',b&&parts(b).mixed?b.cashPart:0,'bill',true)+
  '<div class="notice flex">From the bank <b id="remainder"></b></div><label for="payBy">Bank payment method</label><select id="payBy" class="input"><option value="tr">Bank transfer</option><option value="dd">Direct debit</option></select></div>'+
@@ -793,7 +879,7 @@ function submit(){
  }
  if(screen!=='edit')return;
  const {k,j,method}=draft,arr=S[k].bills;
- const entry={...(arr[j]||{id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(1))[0]}),name:byId('billName').value.trim(),amt:number('price'),type:method==='split'?byId('payBy').value:method,cashPart:method==='split'?number('fractionAmount'):0,skipMonth:byId('skipNow').checked?monthKey():''};
+ const entry={...(arr[j]||{id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(1))[0]}),name:byId('billName').value.trim(),dueDay:number('readerDay'),amt:number('price'),type:method==='split'?byId('payBy').value:method,cashPart:method==='split'?number('fractionAmount'):0,skipMonth:byId('skipNow').checked?monthKey():''};
  if(j===-1)arr.push(entry);else arr[j]=entry;
  back();save();render();
 }
@@ -1041,6 +1127,7 @@ function overview(forReader=false){
       ${!cover && !draw && !deposit && all.b>=0 && memberA.b>=0 && memberB.b>=0?'<div class="ws">Move both remaining balances to the joint account.</div>':''}
       ${notes.map(note=>`<div class="warning">${note}</div>`).join('')}
     </section>
+    ${liveCard('combined')}
     ${instructions}
     <section class="wkly">
       <h2>💵 Cash in the cupboard</h2>
@@ -1060,7 +1147,7 @@ function overview(forReader=false){
 function render(){
   if(!S.loaded) return;
   if(reading){reader.paint();return;}
-  if(S.tab==='overview'){document.getElementById('main').innerHTML=overview();return;}
+  if(S.tab==='overview'){document.getElementById('main').innerHTML=overviewTabs()+(overviewMode==='plan'?overview():personalBalance(overviewMode));return;}
   const k=S.tab, x=calc(k);
   const row=(label,b,c)=>`<tr><th scope="row">${label}</th><td class="bank${b<0?' short':''}">${money(b)}</td><td class="cash${c<0?' short':''}">${money(c)}</td></tr>`;
   const tile=(key,field,title,n)=>`<div class="ic${k==='memberB'?' sm':''}" ${field?`onclick="qw('${key}','${field}')"`:''}><div class="ich">${title}</div><div class="icv">${money(n)}</div></div>`;
@@ -1091,6 +1178,7 @@ function render(){
     ${shortages.length?`<div class="warning">${shortages.join(' ')}</div>`:''}
   </div>
   <div class="${k==='memberB'?'ig3':'ig'}">${income}</div>
+  ${liveCard(k)}
   <div class="ws" style="margin:16px 4px 10px">Tap a bill to split it, edit it or exclude it this month.</div>
   ${x.groups.map(g=>rSectR(k,g.type,g.icon,g.label,g.items,g.total,k==='combined')).join('')}`;
 }
@@ -1103,7 +1191,7 @@ function rSectR(k,t,ic,lb,bl,tot,who){
       <div class="bsl">${ic} ${lb}</div>
       <div class="bsr"><span class="bst">${money(tot)}</span><span class="chev${open?' open':''}">▼</span></div>
     </div>
-    ${open?`<div class="bl">${bl.length?bl.map(b=>`<button class="br${skipped(b)?' skipped':''}" onclick="oeb('${b.owner}',${b.i})"><span class="brn">${safe(b.name)}${who?`<span class="brw">${b.who}</span>`:''}${b.mixed?`<span class="skipNote">${t==='cash'?'Cash':'Bank'} share of ${f(b.amt)}</span>`:''}${skipNote(b)}</span><span class="bra">${money(b.portion)}</span></button>`).join(''):'<div class="empty">No bills here yet</div>'}</div>`:''}
+    ${open?`<div class="bl">${bl.length?bl.map(b=>`<button class="br${skipped(b)?' skipped':''}" onclick="oeb('${b.owner}',${b.i})"><span class="brn">${safe(b.name)}${who?`<span class="brw">${b.who}</span>`:''}${b.mixed?`<span class="skipNote">${t==='cash'?'Cash':'Bank'} share of ${f(b.amt)}</span>`:''}${paymentNote(b,t==='cash'?'cash':'bank')}${skipNote(b)}</span><span class="bra">${money(b.portion)}</span></button>`).join(''):'<div class="empty">No bills here yet</div>'}</div>`:''}
   </div>`;
 }
 
@@ -1158,7 +1246,7 @@ function rbl(k){
   if(!bills.length){ el.innerHTML='<div style="color:var(--muted);font-size:13px;padding:4px 0 10px">No bills yet</div>'; return; }
   el.innerHTML=bills.map((b,i)=>`
     <div class="ber${skipped(b)?' skipped':''}">
-      <div class="bei"><div class="memberA2">${safe(b.name)}</div><div class="bem"><span class="tag ${b.type==='cash'?'tcash':b.type==='dd'?'tdd':'ttr'}">${parts(b).mixed?'Cash + bank':b.type==='cash'?'💵 Cash':b.type==='dd'?'Bank DD':'Bank transfer'}</span>${skipNote(b)}</div></div>
+      <div class="bei"><div class="memberA2">${safe(b.name)}</div><div class="bem"><span class="tag ${b.type==='cash'?'tcash':b.type==='dd'?'tdd':'ttr'}">${parts(b).mixed?'Cash + bank':b.type==='cash'?'💵 Cash':b.type==='dd'?'Bank DD':'Bank transfer'}</span>${paymentNote(b)}${skipNote(b)}</div></div>
       <div class="bea">${f(b.amt)}</div>
       <button class="bse" onclick="oeb('${k}',${i})">Edit</button>
       <button class="bsd" onclick="db2('${k}',${i})">✕</button>
@@ -1204,8 +1292,10 @@ function ab(k){
   if(!valid(amt)||amt<=0){ alert('Valid amount required'); return; }
   const pay=payment(k,S.nt[k]); if(!pay) return;
   const box=document.getElementById(k+'Skip');
-  S[k].bills.push({id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(1))[0],name:nm,amt,...pay,skipMonth:box.checked?monthKey():''});
+  const dueDay=Number(byId(k+'Day').value);
+  S[k].bills.push({id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(1))[0],name:nm,amt,dueDay,...pay,skipMonth:box.checked?monthKey():''});
   box.checked=false;
+  byId(k+'Day').value='0';
   document.getElementById(k+'Part').value='';
   pt(k,'dd');
   document.getElementById(k==='memberA'?'nbn':'nsn').value='';
@@ -1218,6 +1308,7 @@ function oeb(k,i){
   document.getElementById('en').value=b.name;
   document.getElementById('ea').value=b.amt;
   document.getElementById('editSkip').checked=skipped(b);
+  byId('editDay').value=b.dueDay||0;
   document.getElementById('editPart').value=parts(b).mixed?b.cashPart:'';
   document.getElementById('editMethod').value=b.type==='dd'?'dd':'tr';
   etp(parts(b).mixed?'split':b.type);
@@ -1239,7 +1330,7 @@ function se(){
   if(!nm){ alert('Name required'); return; }
   if(!valid(amt)||amt<=0){ alert('Amount must be > 0'); return; }
   const pay=payment('edit',type); if(!pay) return;
-  S[k].bills[i]={...S[k].bills[i],name:nm,amt,skipMonth:document.getElementById('editSkip').checked?monthKey():'',...pay};
+  S[k].bills[i]={...S[k].bills[i],name:nm,amt,dueDay:Number(byId('editDay').value),skipMonth:document.getElementById('editSkip').checked?monthKey():'',...pay};
   rbl(k); cd('ovEdit'); save(); render();
 }
 function db2(k,i){
@@ -1259,15 +1350,343 @@ function cd(id){ document.getElementById(id).classList.remove('open');later(50) 
 function oc(e,id){ if(e.target.id===id) cd(id) }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1) }
 
-let shownMonth=monthKey();
+/* Current balances are snapshots. The monthly payday plan stays independent. */
+const balanceKeys=['memberA','memberB','cash','joint'];
+const pocketNames={memberA:'MemberA',memberB:'MemberB',cash:'Cupboard cash',joint:'Joint account'};
+function pocket(k){return k==='memberB'?S.memberB:S.memberA}
+function balanceField(k){return k==='cash'?'cashNow':k==='joint'?'jointNow':'bankNow'}
+function snapshot(k){return pocket(k)[balanceField(k)]}
+function dateText(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+function dueDate(b){
+ if(!b.dueDay)return null;
+ const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+ return new Date(y,m,Math.min(b.dueDay,new Date(y,m+1,0).getDate()),12);
+}
+function dueLabel(b){
+ const d=dueDate(b);
+ if(!d)return 'No date';
+ const delta=d.getDate()-new Date().getDate();
+ return delta===0?'Today':delta===1?'Tomorrow · '+dateText(d):dateText(d);
+}
+function dueOptions(day=0){
+ return '<option value="0">No date set</option>'+Array.from({length:31},(_,i)=>{
+  const n=i+1;
+  return '<option value="'+n+'" '+(day===n?'selected':'')+'>'+n+' · '+dateText(dueDate({dueDay:n}))+'</option>';
+ }).join('');
+}
+function dateField(id,b){
+ return '<div class="dueEntry"><label for="'+id+'">Monthly due date</label><select id="'+id+'">'+dueOptions(b?.dueDay)+'</select><small>Repeats on this day, or the last day of shorter months.</small></div>';
+}
+function billStatus(b,part){
+ const p=parts(b),bank=p.bank>0&&part!=='cash',cash=p.cash>0&&part!=='bank';
+ const paid=(bank&&b.paidBank===monthKey()?1:0)+(cash&&b.paidCash===monthKey()?1:0);
+ return (b.dueDay?dueLabel(b):'')+(paid?(b.dueDay?' · ':'')+(paid===Number(bank)+Number(cash)?'Paid':'Part paid'):'');
+}
+function paymentNote(b,part){
+ const label=billStatus(b,part);
+ return label&&!skipped(b)?'<span class="skipNote">'+label+'</span>':'';
+}
+function cashflow(){
+ const all=[],accounts={},now=new Date(),month=monthKey();
+ for(const k of balanceKeys){
+  const s=snapshot(k),known=s?.month===month;
+  accounts[k]={k,known,start:known?s.amount:null,left:known?s.amount:null,out:0,reading:s};
+ }
+ for(const owner of ['memberA','memberB']){
+  S[owner].bills.forEach((bill,index)=>{
+   if(skipped(bill))return;
+   const portions=parts(bill);
+   for(const part of ['bank','cash']){
+    if(!portions[part])continue;
+    const date=dueDate(bill),field=part==='bank'?'paidBank':'paidCash';
+    all.push({bill,owner,index,part,field,date,day:date?.getDate()||0,amount:portions[part],paid:bill[field]===month,k:part==='bank'?owner:'cash'});
+   }
+  });
+ }
+ all.sort((a,b)=>a.day-b.day||a.bill.name.localeCompare(b.bill.name)||a.owner.localeCompare(b.owner));
+ const pending=all.filter(x=>!x.paid);
+ const gaps=[];
+ for(const a of Object.values(accounts)){
+  if(a.known&&a.start<0)gaps.push({k:a.k,amount:-a.start,day:0,why:'overdraft'});
+ }
+ for(const e of pending){
+  const a=accounts[e.k];a.out+=e.amount;
+  if(!a.known)continue;
+  const missing=Math.max(0,e.amount-Math.max(a.left,0));
+  a.left-=e.amount;e.after=a.left;
+  if(missing)gaps.push({k:e.k,amount:missing,day:e.day,why:e.bill.name});
+ }
+ const available={},moves=[],uncovered={};
+ for(const a of Object.values(accounts))available[a.k]=a.known?Math.max(0,a.left):0;
+ // Allocate each spare penny once. All of the source's bills are protected first.
+ for(const g of gaps){
+  let need=g.amount;
+  const order=g.k==='cash'?['joint','memberA','memberB']:['cash','joint','memberA','memberB'];
+  for(const src of order){
+   if(src===g.k||!available[src]||!need)continue;
+   const n=Math.min(need,available[src]);
+   available[src]-=n;need-=n;
+   const move=moves.find(m=>m.from===src&&m.to===g.k);
+   if(move)move.amount+=n;
+   else moves.push({from:src,to:g.k,amount:n,day:g.day,why:g.why});
+  }
+  if(need){
+   if(!uncovered[g.k])uncovered[g.k]={amount:0,day:g.day};
+   uncovered[g.k].amount+=need;
+  }
+ }
+ return {accounts,all,pending,gaps,moves,uncovered,available,now};
+}
+function deadline(day){
+ const t=new Date();
+ return day<=t.getDate()?'now':'before '+dateText(dueDate({dueDay:day}));
+}
+function liveCard(k){
+ const model=cashflow(),keys=['memberA','memberB'].includes(k)?[k]:['memberA','memberB'];
+ const a=keys.map(key=>model.accounts[key]);
+ const items=model.pending.filter(x=>keys.includes(x.owner));
+ const next=items.find(x=>x.day),unknown=items.filter(x=>!x.day).length;
+ const short=a.filter(x=>x.known&&x.left<0);
+ let summary=short.length?short.map(x=>pocketNames[x.k]+' short '+money(-x.left)).join(' · '):
+ a.some(x=>!x.known)?'Enter current bank balance':money(a.reduce((n,x)=>n+x.left,0))+' left after unpaid bank bills';
+ if(keys.length===2&&model.accounts.cash.known&&model.accounts.cash.left<0)summary+=' · Cash short '+money(-model.accounts.cash.left);
+ const due=next?(next.day<model.now.getDate()?'Check ':'')+dueLabel(next.bill)+' · '+safe(next.bill.name)+' · '+money(next.amount):'';
+ const stale=a.some(x=>x.known&&new Date(x.reading.at).toDateString()!==model.now.toDateString());
+ return `<button class="liveCard" onclick="openCheck()"><span>Bill check <b>View ›</b></span><strong class="${short.length?'warnText':''}">${summary}</strong>${due?'<small>'+due+'</small>':''}${unknown?'<small>'+unknown+' undated payment'+(unknown===1?'':'s')+' reserved</small>':''}${stale?'<small>Check your saved balance is still current.</small>':''}</button>`;
+}
+const noticeKey='budget-notice-release-5';
+function whatsNew(){
+ if(!S.loaded||localStorage.getItem(noticeKey)||document.querySelector('.ov.open'))return;
+ byId('news5').classList.add('open');
+ try{localStorage.setItem(noticeKey,'seen')}catch{}
+ byId('startCheck').focus();
+}
+function showNews(){byId('news5').classList.add('open')}
+function dismissNews(start){
+ byId('news5').classList.remove('open');
+ if(start)openCheck(true);else later(50);
+}
+let currentView='summary',checkFilter='all',paymentEdit=null,checkDay='',backY=0;
+function openCheck(edit=false){
+ directAction=false;checkFilter='all';backY=0;
+ byId('balancePanel').classList.add('open');
+ drawCheck(edit?'balances':'summary');
+}
+function closeCheck(){byId('balancePanel').classList.remove('open');directAction=false;currentView='summary';later(50)}
+function checkHeader(name,sub=false){
+ return '<div class="cfTop"><button aria-label="Back" onclick="'+(sub?"drawCheck('summary',true)":"closeCheck()")+'">‹</button><h2>'+name+'</h2><button onclick="closeCheck()">Done</button></div>';
+}
+function stamp(r){
+ return r?new Date(r.at).toLocaleString('en-GB',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'Not entered';
+}
+function balanceInput(k,v,caption){
+ const label=k==='cash'?'Cupboard cash':k==='joint'?'Joint funds available':cap(k)+' · Current Bank Balance';
+ return `<label class="cfField">${label}<span><b>£</b><input id="balance-${k}" type="number" step="0.01" inputmode="decimal" ${k==='cash'||k==='joint'?'min="0"':''} placeholder="Not entered" value="${v===null?'':(v/100).toFixed(2)}">${k==='cash'||k==='joint'?'':`<button type="button" aria-label="Toggle positive or negative balance" onclick="flipBalance('${k}')">±</button>`}</span><small>${caption}</small></label>`;
+}
+function flipBalance(k){
+ const el=byId('balance-'+k);
+ if(el.value&&!el.validity.badInput)el.value=String(-Number(el.value));
+ else{el.focus();el.placeholder='Enter amount, then tap ±'}
+}
+function balancesForm(m){
+ return '<p>Enter what is in each account now. Use ± for a negative balance. Leave an unknown amount blank.</p>'+
+ balanceKeys.map(k=>{
+ const a=m.accounts[k];
+ const hint=k==='cash'?'Include cash for unpaid bills. Leave out protected savings and spending envelopes.':k==='joint'?'Only enter money you can move after protecting joint commitments.':'Use the balance after cleared payments. Do not add future pay.';
+ return balanceInput(k,a.start,hint+(a.reading?' Last entry · '+stamp(a.reading)+'.':''));
+ }).join('')+'<button class="cfPrimary" onclick="saveBalances()">Save balances</button><p>Amounts are shared on both phones. Confirm them again each month. This does not change your payday plan.</p>';
+}
+function readBalance(k){
+ const el=byId('balance-'+k);
+ if(!el.reportValidity())return false;
+ if(!el.value)return null;
+ if(!valid(Number(el.value))){alert('Use up to two decimal places.');return false}
+ return {amount:pennies(el.value),at:Date.now(),month:monthKey()};
+}
+function saveBalances(){
+ if(checkDay!==monthKey()){drawCheck('balances');return}
+ const values={};
+ for(const k of balanceKeys){values[k]=readBalance(k);if(values[k]===false)return}
+ for(const k of balanceKeys){
+  const old=snapshot(k);
+  if(values[k]||old)pocket(k)[balanceField(k)]=values[k];
+ }
+ currentView='summary';backY=0;save();render();drawCheck('summary');
+}
+function planAdvice(m){
+ const lines=[];
+ for(const move of m.moves){
+  const {from,to,amount,day,why}=move;
+  const dest=to==='joint'?'the joint account':pocketNames[to]+'’s account';
+  const source=from==='joint'?'the joint account':pocketNames[from]+'’s account';
+  const action=from==='cash'?'Deposit '+money(amount)+' from the cupboard into '+dest:to==='cash'?'Withdraw '+money(amount)+' from '+source+' for cash bills':'Transfer '+money(amount)+' from '+source+' to '+dest;
+  lines.push('<li>'+action+' <b>'+deadline(day)+'</b>. First gap · '+safe(why)+'.</li>');
+ }
+ for(const [k,entry] of Object.entries(m.uncovered)){
+  lines.push('<li class="warnText"><b>'+pocketNames[k]+' still needs '+money(entry.amount)+'.</b> First uncovered gap · '+deadline(entry.day)+'. Check other funds or arrange a different payment date with the provider.</li>');
+ }
+ const missing=Object.values(m.accounts).filter(a=>!a.known&&a.out>0);
+ if(missing.length)lines.push('<li>Enter '+missing.map(a=>pocketNames[a.k]+' ('+money(a.out)+' due)').join(' and ')+' to check the rest.</li>');
+ if(!lines.length)return '<div class="cfGood">All recorded unpaid bills are covered by the balances entered.</div>';
+ return '<h3>How to cover it</h3><ol>'+lines.join('')+'</ol>'+(m.moves.length?'<p>These are suggestions only. Check balances first and allow time for deposits to clear. After moving money, update both balances.</p>':'');
+}
+function summaryCheck(m){
+ const date=m.now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const accounts=Object.values(m.accounts);
+ const stale=accounts.some(a=>a.known&&new Date(a.reading.at).toDateString()!==m.now.toDateString());
+ let out='<div class="cfLine"><h3>'+date+'</h3><button class="cfLink" onclick="drawCheck(\'balances\')">Edit balances</button></div>';
+ out+='<p>Manual balances · No bank connection. Only this month’s unpaid bills count here. Future income is not included.</p>';
+ if(stale)out+='<p class="cfAlert">Some balances are from an earlier day. Update them before relying on this check.</p>';
+ if(!accounts.some(a=>a.known))out+='<button class="cfPrimary" onclick="drawCheck(\'balances\')">Enter current balances</button>';
+ out+='<div class="cfBox">'+accounts.filter(a=>a.k!=='joint'||a.known).map(a=>{
+  const title=pocketNames[a.k],bad=a.known&&a.left<0;
+  const gap=m.gaps.find(g=>g.k===a.k);
+  return `<div class="cfAccount"><div class="cfLine"><b>${title}</b><strong class="${bad?'warnText':'cfTeal'}">${!a.known?'Not entered':a.k==='joint'?money(a.start)+' available':money(Math.abs(a.left))+(bad?' short':' left')}</strong></div>
+  <small>${a.known?stamp(a.reading)+' · ':''}${a.k==='joint'?'Available for transfers':(a.known?money(a.start)+' balance · ':'')+money(a.out)+' unpaid'}</small>
+  ${gap?'<small class="warnText">First gap · '+safe(gap.why)+' · '+deadline(gap.day)+'</small>':''}</div>`;
+ }).join('')+'</div>';
+ out+=planAdvice(m);
+ out+='<h3>Payment calendar</h3><p>Reserve undated bills first. Past dates stay unpaid until you confirm them. Running balances exclude suggested transfers.</p>';
+ out+='<div class="cfTabs">'+['all','memberA','memberB','cash'].map(k=>`<button class="${checkFilter===k?'active':''}" onclick="filterCheck('${k}')">${cap(k)}</button>`).join('')+'</div>';
+ const filtered=m.all.filter(e=>checkFilter==='all'||(checkFilter==='cash'?e.part==='cash':e.owner===checkFilter));
+ const payment=e=>{
+ const label=e.paid?'Paid':!e.day?'No date · reserve now':e.day<m.now.getDate()?'Past due · '+dateText(e.date):dueLabel(e.bill);
+ const args="'"+e.owner+"',"+e.index+",'"+e.part+"'";
+ return `<div class="cfAccount"><div class="cfLine"><b>${safe(e.bill.name)}</b><strong>${money(e.amount)}</strong></div>
+ <small>${cap(e.owner)} · ${e.part==='cash'?'Cash':e.bill.type==='dd'?'Direct debit':'Bank transfer'} · ${label}</small>
+ ${e.after!=null?'<small class="'+(e.after<0?'warnText':'')+'">After payment · '+money(e.after)+'</small>':''}
+ <div class="cfLine"><button class="cfLink" onclick="changeDay(${args})">${e.day?'Edit date':'Set date'}</button><button class="cfLink" onclick="changePaid(${args})">${e.paid?'Undo paid':'Mark paid'}</button></div></div>`;
+ };
+ const pending=filtered.filter(x=>!x.paid),paid=filtered.filter(x=>x.paid);
+ out+=pending.length?'<div class="cfBox">'+pending.map(payment).join('')+'</div>':'<p>No unpaid bills in this view.</p>';
+ if(paid.length)out+='<details><summary>Paid this month ('+paid.length+')</summary><div class="cfBox">'+paid.map(payment).join('')+'</div></details>';
+ return out+'<p>Paid marks reset next month. Mark each side of a split bill separately. Excluded bills are left out.</p>';
+}
+function filterCheck(k){checkFilter=k;drawCheck('summary',true)}
+function changeDay(k,j,part){paymentEdit={k,j,part};drawCheck('date')}
+function changePaid(k,j,part){paymentEdit={k,j,part};drawCheck('paid')}
+function deductPayment(){
+ const {k,j,part}=paymentEdit;
+ const src=part==='cash'?'cash':k;
+ const value=snapshot(src).amount-parts(S[k].bills[j])[part];
+ byId('balance-'+src).value=(value/100).toFixed(2);
+}
+function paymentForm(m,view){
+ const {k,j,part}=paymentEdit,b=S[k].bills[j],src=part==='cash'?'cash':k;
+ const info='<h3>'+safe(b.name)+' · '+money(parts(b)[part])+'</h3><p>'+cap(k)+' · '+cap(part)+'</p>';
+ if(view==='date')return info+dateField('quickDay',b)+'<button class="cfPrimary" onclick="saveCheckItem()">Save due date</button>';
+ const paid=b[part==='cash'?'paidCash':'paidBank']===monthKey();
+ return info+'<p>Use your actual balance now. If this payment is already reflected, leave the amount unchanged. Otherwise enter the updated balance below.</p>'+
+ balanceInput(src,m.accounts[src].start,'No automatic deduction. This only changes the bill check.')+
+ (!paid&&m.accounts[src].known&&(src!=='cash'||m.accounts[src].start>=parts(b)[part])?'<button class="cfLink" onclick="deductPayment()">Subtract '+money(parts(b)[part])+' from saved balance</button>':'')+
+ '<button class="cfPrimary" onclick="saveCheckItem()">'+(paid?'Mark unpaid':'Confirm paid')+'</button>';
+}
+function saveCheckItem(){
+ if(checkDay!==monthKey()){closeCheck();alert('The month changed. Review this month’s payments first.');return}
+ const {k,j,part}=paymentEdit,b=S[k].bills[j];
+ if(currentView==='date')b.dueDay=Number(byId('quickDay').value);
+ else{
+  const field=part==='cash'?'paidCash':'paidBank',src=part==='cash'?'cash':k,value=readBalance(src);
+  if(value===false)return;
+  if(value?.amount!==snapshot(src)?.amount)pocket(src)[balanceField(src)]=value;
+  b[field]=b[field]===monthKey()?'':monthKey();
+ }
+ if(directAction){closeCheck();save();render();return}
+ save();render();drawCheck('summary',true);
+}
+function drawCheck(view,retain=false){
+ const panel=byId('balancePanel'),m=cashflow();
+ if(currentView==='summary'&&view!=='summary')backY=panel.scrollTop;
+ const y=retain?(currentView==='summary'?panel.scrollTop:backY):0;
+ currentView=view;checkDay=monthKey();
+ panel.innerHTML=checkHeader({summary:'Bill check',balances:'Current Bank Balance',date:'Monthly due date',paid:'Payment status',single:'Current Bank Balance'}[view],view!=='summary'&&!directAction)+
+ '<div class="cfContent">'+(view==='summary'?summaryCheck(m):view==='balances'?balancesForm(m):view==='single'?singleBalance(m):paymentForm(m,view))+'</div>';
+ panel.scrollTop=y;
+}
+let overviewMode='plan';
+function overviewTabs(){
+ return '<div class="cfTabs cfSwitch" aria-label="Overview views">'+[['plan','Payday plan'],['memberA','MemberA'],['memberB','MemberB']].map(([key,label])=>
+ `<button aria-pressed="${overviewMode===key}" class="${overviewMode===key?'active':''}" onclick="setOverviewMode('${key}')">${label}</button>`).join('')+'</div>';
+}
+function setOverviewMode(k){overviewMode=k;render();window.scrollTo(0,0)}
+function personalBalance(k){
+ const m=cashflow(),a=m.accounts[k],pocket=pocketNames[k];
+ const bank=m.pending.filter(x=>x.k===k),cash=m.pending.filter(x=>x.owner===k&&x.part==='cash');
+ const paid=m.all.filter(x=>x.owner===k&&x.paid);
+ const totalCash=cash.reduce((n,x)=>n+x.amount,0);
+ const bad=a.known&&a.left<0;
+ const month=m.now.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ const first=m.gaps.find(g=>g.k===k);
+ const alert=first?'First gap · '+safe(first.why)+' · '+deadline(first.day):'';
+ const old=a.known&&new Date(a.reading.at).toDateString()!==m.now.toDateString();
+ const bankRow=e=>{
+  const args="'"+e.owner+"',"+e.index+",'"+e.part+"'";
+  const label=e.paid?'Paid':!e.day?'No date':e.day<m.now.getDate()?'Past due':e.day===m.now.getDate()?'Today':dateText(e.date);
+  const method=e.part==='cash'?'Cash':e.bill.type==='dd'?'Direct debit':'Bank transfer';
+  const when=e.date?dateText(e.date):'Reserve now';
+  const dateButton=`<button class="cfLink" onclick="overviewPayment('date',${args})">${e.day?(label===when?label:label+' · '+when):'Set date'} ✎</button>`;
+  return `<div class="cfAccount">
+  <div class="cfLine"><b>${safe(e.bill.name)}</b><strong>${e.paid?'':'−'}${money(e.amount)}</strong></div>
+  <div class="cfLine">${dateButton}<button class="cfLink" onclick="overviewPayment('paid',${args})">${e.paid?'Undo paid':'Mark paid'}</button></div>
+  ${!e.paid&&e.part==='bank'?'<div class="cfLine cfAfter '+(e.after<0?'warnText':'')+'"><span>Balance after</span><strong>'+(a.known?money(e.after):'—')+'</strong></div>':''}
+  <small>${method}${parts(e.bill).mixed?' · Split bill':''}</small></div>`;
+ };
+ const plan=m.moves.some(x=>x.from===k||x.to===k)||bad;
+ const source=m.moves.filter(x=>x.from===k).reduce((v,x)=>v+x.amount,0);
+ const suggest=source?'Your bills are covered. '+money(source)+' could help cover other bills.':'Your bank bills are covered.';
+ return `<div class="cfPersonal">
+ <div class="cfLine"><h3>${pocket} · ${month}</h3></div>
+ <div class="cfNow">
+ <div class="cfLine"><b>Current Balance</b><button onclick="editCurrent('${k}')">${a.known?'Edit':'Enter'} balance</button></div>
+ <div class="cfBig">${a.known?money(a.start):'—'}</div>
+ <small>${a.known?'Entered '+stamp(a.reading):'Enter your bank balance to see the running total.'}</small>
+ <div class="cfLine"><span>Unpaid bank bills</span><b>${money(a.out)}</b></div>
+ <div class="cfLine"><span>${bad?'Short by':'After all bank bills'}</span><b>${a.known?money(Math.abs(a.left)):'—'}</b></div></div>
+ ${old?'<div class="cfAlert">This balance is from an earlier day. Check it before relying on the forecast.</div>':''}
+ ${plan?'<details class="'+(bad?'cfAlert':'cfGood')+'"><summary><b>'+(bad?alert:suggest)+'</b><br>View suggested transfers</summary>'+planAdvice(m)+'</details>':a.known?'<div class="cfGood">'+suggest+'</div>':''}
+ <button class="cfLink" onclick="openCheck(true)">Edit balances and cash ›</button>
+ <h3>Running bank balance</h3>
+ <p>Mark payments already in your balance as paid. Future pay and transfers aren’t included.</p>
+ ${bank.some(e=>!e.day)?'<div class="cfAlert">Undated bills are reserved first. Tap Set date to sort them.</div>':''}
+ ${bank.length?'<div class="cfBox">'+bank.map(bankRow).join('')+'</div>':'<div class="cfBox cfAccount">No unpaid bank bills.</div>'}
+ ${cash.length?'<h3>Cash still due · '+money(totalCash)+'</h3><p>These payments come from the cupboard.</p><div class="cfBox">'+cash.map(bankRow).join('')+'</div>':''}
+ ${paid.length?'<details><summary>Paid this month ('+paid.length+')</summary><div class="cfBox">'+paid.map(bankRow).join('')+'</div></details>':''}
+ <button class="cfPrimary" onclick="openCheck()">Check all household payments</button>
+ <p>Monthly dates move to the last day of shorter months. Your bank may process payments on a different day.</p></div>`;
+}
+let directAction=false;
+function editCurrent(k){
+ directAction=true;paymentEdit={k};byId('balancePanel').classList.add('open');drawCheck('single');
+}
+function overviewPayment(view,k,j,part){
+ directAction=true;paymentEdit={k,j,part};byId('balancePanel').classList.add('open');drawCheck(view);
+}
+function singleBalance(m){
+ const k=paymentEdit.k;
+ return '<p>Enter the money available in '+cap(k)+'’s account now. Include any wages that have already arrived. Use ± if overdrawn.</p>'+balanceInput(k,m.accounts[k].start,'A blank amount removes this balance. Zero means the account is empty.')+
+ '<button class="cfPrimary" onclick="saveSingle()">Save balance</button><p>Update this manually after spending or moving money. Your monthly income and overdraft settings stay unchanged.</p>';
+}
+function saveSingle(){
+ if(checkDay!==monthKey()){drawCheck('single');return}
+ const k=paymentEdit.k,n=readBalance(k);if(n===false)return;
+ pocket(k)[balanceField(k)]=n;closeCheck();save();render();
+}
+
+let shownMonth=monthKey(),shownDate=new Date().toDateString();
 function refreshMonth(){
-  if(shownMonth===monthKey()) return;
+  if(shownMonth===monthKey()&&shownDate===new Date().toDateString())return;
+  const rollover=shownMonth!==monthKey();
   if(!S.loaded)return;
-  shownMonth=monthKey();
-  if(reading&&byId('skipNow'))byId('skipNow').checked=false;
-  document.querySelectorAll('.skipBox input').forEach(box=>box.checked=false);
+  shownMonth=monthKey();shownDate=new Date().toDateString();
+  if(rollover)for(const id of ['memberA','memberB','edit','reader','quick']){
+   const el=byId(id+'Day');if(el)el.innerHTML=dueOptions(Number(el.value));
+  }
+  if(byId('balancePanel').classList.contains('open')&&currentView==='summary')drawCheck('summary',true);
+  if(rollover&&reading&&byId('skipNow'))byId('skipNow').checked=false;
+  if(rollover)document.querySelectorAll('.skipBox input').forEach(box=>box.checked=false);
   render(); rbl('memberA'); rbl('memberB');
 }
+for(const id of ['memberA','memberB','edit'])byId(id+'Skip').closest('label').insertAdjacentHTML('beforebegin',dateField(id+'Day'));
 window.addEventListener('focus',refreshMonth);
 document.addEventListener('visibilitychange',refreshMonth);
 setInterval(refreshMonth,30000);
