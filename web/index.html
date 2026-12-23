@@ -411,6 +411,12 @@ body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
 .liveCard span{font-weight:680}.liveCard strong{display:block;font-size:16px;margin-top:4px}
 #news5 .cfLink{width:100%}
 @media(max-width:360px){.cfPersonal{padding:3px 9px 14px}.cfContent{padding:13px}.cfTop h2{font-size:17px}.cfTabs button{font-size:14px}.cfNow .cfLine{font-size:15px}.cfLine{gap:6px}.cfNow{padding:11px}.cfAccount{padding:11px 9px}.cfField button{min-width:36px}}
+body>.tabs,#readPage .tabs{grid-template-columns:1fr 1fr 1.8fr 1.65fr 1.55fr;padding-inline:5px;gap:2px}
+#readPage .tabs{display:grid}
+body>.tabs .tab,#readPage .tabs button{font-size:clamp(12px,3.55vw,16px);padding:6px 0;min-height:48px;min-width:0;line-height:1.15}
+#runResult{text-align:center;margin:14px 0}
+#runResult .cfBig{display:block}
+#runWeeks button{min-width:0}
 </style>
 </head>
 <body>
@@ -435,6 +441,7 @@ body:has(#balancePanel.open),body:has(#news5.open){overflow:hidden}
   <button class="tab" id="tab-memberB" onclick="sw('memberB')">MemberB</button>
   <button class="tab" id="tab-combined" onclick="sw('combined')">Combined</button>
   <button class="tab" id="tab-overview" onclick="sw('overview')">Overview</button>
+  <button class="tab" id="tab-running" onclick="sw('running')">Running Total</button>
 </nav>
 
 <main class="main" id="main">
@@ -636,7 +643,7 @@ function mergeChanges(before,mine,remote){
  function choose(b,m,r,label){
    if(same(b,m)||same(m,r))return r;
    if(same(b,r))return m;
-   const describe=x=>x===undefined?'deleted':x===null?'not entered':typeof x==='object'&&'amount' in x?money(x.amount):typeof x==='object'?x.name+' '+f(x.amt)+' · '+x.type+' · cash '+money(parts(x).cash)+(skipped(x)?' · excluded':''):String(x);
+   const describe=x=>x===undefined?'deleted':x===null?'not entered':typeof x==='object'&&'count' in x?x.count+' weeks':typeof x==='object'&&'amount' in x?money(x.amount):typeof x==='object'?x.name+' '+f(x.amt)+' · '+x.type+' · cash '+money(parts(x).cash)+(skipped(x)?' · excluded':''):String(x);
    return confirm('Both phones changed '+label+'.\nThis phone · '+describe(m)+'\nShared · '+describe(r)+'\n\nOK keeps this phone’s change. Cancel keeps the shared change.')?m:r;
  }
  for(const field of ['weeks','theme'])result[field]=choose(before[field],mine[field],remote[field],field);
@@ -644,8 +651,8 @@ function mergeChanges(before,mine,remote){
   for(const field of ['basicWage','overdrawn',k==='memberA'?'commission':'childBenefit']){
    result[k][field]=choose(before[k][field],mine[k][field],remote[k][field],cap(k)+' '+field);
   }
-  for(const field of ['bankNow','cashNow','jointNow']){
-    const value=choose(before[k][field],mine[k][field],remote[k][field],field==='bankNow'?cap(k)+' balance':field==='cashNow'?'cupboard cash':'joint funds');
+  for(const field of ['bankNow','cashNow','jointNow','remainingWeeks']){
+    const value=choose(before[k][field],mine[k][field],remote[k][field],field==='bankNow'?cap(k)+' balance':field==='cashNow'?'cupboard cash':field==='remainingWeeks'?'weeks left':'joint funds');
     if(value!==undefined)result[k][field]=value;
   }
   const maps=[before,mine,remote].map(x=>new Map(x[k].bills.map(b=>[b.id,b])));
@@ -687,7 +694,7 @@ async function syncNow(){
    rev=packet.rev;base=snapshot;persist();
   }else if(packet.rev!==rev){
    const newer=await unseal(packet.body);
-   if(S.loaded&&((byId('balancePanel').classList.contains('open')&&currentView!=='summary')||(reading?reader.editing():document.querySelector('#ovSettings.open,#ovEdit.open')))){
+   if(S.loaded&&(runningDirty()||(byId('balancePanel').classList.contains('open')&&currentView!=='summary')||(reading?reader.editing():document.querySelector('#ovSettings.open,#ovEdit.open')))){
      statusUI('Update waiting','Save or close this form to load the latest shared changes.');delay=1500;return;
    }
    const merged=base?mergeChanges(base,exp(),newer):newer;
@@ -725,7 +732,7 @@ const reader=(()=>{
 const icons={"chevron-right": "<svg\n  class=\"lucide lucide-chevron-right\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m9 18 6-6-6-6\" />\n</svg>\n", "wallet": "<svg\n  class=\"lucide lucide-wallet\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\" />\n  <path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\" />\n</svg>\n", "settings": "<svg\n  class=\"lucide lucide-settings\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n</svg>\n", "cloud-check": "<svg\n  class=\"lucide lucide-cloud-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m17 15-5.5 5.5L9 18\" />\n  <path d=\"M5.516 16.07A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 3.501 7.327\" />\n</svg>\n", "arrow-left": "<svg\n  class=\"lucide lucide-arrow-left\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />\n</svg>\n", "landmark": "<svg\n  class=\"lucide lucide-landmark\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />\n</svg>\n", "banknote": "<svg\n  class=\"lucide lucide-banknote\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />\n  <path d=\"M6 12h.01M18 12h.01\" />\n</svg>\n", "briefcase-business": "<svg\n  class=\"lucide lucide-briefcase-business\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M12 12h.01\" />\n  <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" />\n  <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" />\n  <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />\n</svg>\n", "heart": "<svg\n  class=\"lucide lucide-heart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\" />\n</svg>\n", "user": "<svg\n  class=\"lucide lucide-user\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\" />\n  <circle cx=\"12\" cy=\"7\" r=\"4\" />\n</svg>\n", "pencil": "<svg\n  class=\"lucide lucide-pencil\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\" />\n  <path d=\"m15 5 4 4\" />\n</svg>\n", "mail": "<svg\n  class=\"lucide lucide-mail\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\" />\n  <rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\" />\n</svg>\n", "fuel": "<svg\n  class=\"lucide lucide-fuel\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5\" />\n  <path d=\"M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16\" />\n  <path d=\"M2 21h13\" />\n  <path d=\"M3 9h11\" />\n</svg>\n", "receipt-text": "<svg\n  class=\"lucide lucide-receipt-text\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M13 16H8\" />\n  <path d=\"M14 8H8\" />\n  <path d=\"M16 12H8\" />\n  <path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\" />\n</svg>\n", "shopping-cart": "<svg\n  class=\"lucide lucide-shopping-cart\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18\" />\n  <path d=\"M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25\" />\n  <circle cx=\"18\" cy=\"20\" r=\"2\" />\n  <circle cx=\"8\" cy=\"20\" r=\"2\" />\n</svg>\n", "house": "<svg\n  class=\"lucide lucide-house\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" />\n  <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\" />\n</svg>\n", "check": "<svg\n  class=\"lucide lucide-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M20 6 9 17l-5-5\" />\n</svg>\n", "circle-check": "<svg\n  class=\"lucide lucide-circle-check\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16 9-5.5 5.5L8 12\" />\n</svg>\n", "circle": "<svg\n  class=\"lucide lucide-circle\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />\n</svg>\n", "calendar-days": "<svg\n  class=\"lucide lucide-calendar-days\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M8 2v3\" />\n  <path d=\"M16 2v3\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />\n  <path d=\"M3 9h18\" />\n  <path d=\"M8 13h.01\" />\n  <path d=\"M12 13h.01\" />\n  <path d=\"M16 13h.01\" />\n  <path d=\"M8 17h.01\" />\n  <path d=\"M12 17h.01\" />\n  <path d=\"M16 17h.01\" />\n</svg>\n", "refresh-cw": "<svg\n  class=\"lucide lucide-refresh-cw\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"24\"\n  height=\"24\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n>\n  <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" />\n  <path d=\"M21 3v5h-5\" />\n  <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" />\n  <path d=\"M8 16H3v5\" />\n</svg>\n"};
 const i=k=>icons[k],arrow=i('chevron-right');
 const fmt=n=>(n<0?'−':'')+'£'+(Math.abs(n)/100).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-const names=['memberA','memberB'],tabs=[...names,'combined','overview'];
+const names=['memberA','memberB'],tabs=[...names,'combined','overview','running'];
 const page=byId('readPage'),sheet=byId('readSheet');
 let plan=names[0],filter=names[0],screen='',previous='',draft;
 const chip=t=>'<span class="chip">'+t+'</span>';
@@ -744,7 +751,7 @@ function hero(title,n,b,c,labels=['Bank','Cash'],ico=['landmark','banknote'],wee
  <div class="big">${fmt(n)}</div><div class="pair">${[b,c].map((x,j)=>'<div><div class="cell">'+i(ico[j])+' '+labels[j]+'</div><strong>'+fmt(x)+'</strong></div>').join('')}</div></div>`;
 }
 function group(keys,active,fn,cls='tab2'){
- return '<div class="'+cls+'">'+keys.map(k=>btn(cap(String(k)),fn(k),active===k?'on':'','aria-pressed="'+(active===k)+'"')).join('')+'</div>';
+ return '<div class="'+cls+'">'+keys.map(k=>btn(k==='running'?'Running Total':cap(String(k)),fn(k),active===k?'on':'','aria-pressed="'+(active===k)+'"')).join('')+'</div>';
 }
 function segment(){return group([3,4,5,6],S.weeks,w=>'setW('+w+')','segment')}
 function header(){
@@ -926,7 +933,7 @@ function show(which,returning=false){
  preview();status();
 }
 function paint(){
- page.innerHTML=header()+'<main>'+(S.tab==='overview'?payday():budget(S.tab))+'</main>';
+ page.innerHTML=header()+'<main>'+(S.tab==='running'?runningPage():S.tab==='overview'?payday():budget(S.tab))+'</main>';
  if(sheet.classList.contains('open')&&['weeks','cash','bills','settings'].includes(screen)){
   const pos=sheet.scrollTop;show(screen,true);sheet.scrollTop=pos;
  }
@@ -1151,6 +1158,7 @@ function overview(forReader=false){
 function render(){
   if(!S.loaded) return;
   if(reading){reader.paint();return;}
+  if(S.tab==='running'){byId('main').innerHTML=runningPage();return}
   if(S.tab==='overview'){document.getElementById('main').innerHTML=overviewTabs()+(overviewMode==='plan'?overview():personalBalance(overviewMode));return;}
   const k=S.tab, x=calc(k);
   const row=(label,b,c)=>`<tr><th scope="row">${label}</th><td class="bank${b<0?' short':''}">${money(b)}</td><td class="cash${c<0?' short':''}">${money(c)}</td></tr>`;
@@ -1200,7 +1208,12 @@ function rSectR(k,t,ic,lb,bl,tot,who){
 }
 
 /* ══ INTERACTIONS ══ */
-function sw(t){ S.tab=t; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.getElementById('tab-'+t).classList.add('active'); render(); }
+function sw(t){
+ if(runningDirty()&&t!=='running'){
+  if(!confirm('Leave without saving the running total?'))return;
+  runDraft=null;later(50);
+ }
+ S.tab=t; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active')); document.getElementById('tab-'+t).classList.add('active'); render(); }
 function setW(w){ S.weeks=w; save(); render(); }
 function ts(k,t){ const states=sections(t); states[k]=!states[k]; render(); }
 
@@ -1361,6 +1374,55 @@ const balanceKeys=['memberA','memberB','cash','joint'];
 const pocketNames={memberA:'MemberA',memberB:'MemberB',cash:'Cupboard cash',joint:'Joint account'};
 function pocket(k){return k==='memberB'?S.memberB:S.memberA}
 function balanceField(k){return k==='cash'?'cashNow':k==='joint'?'jointNow':'bankNow'}
+let runDraft=null;
+function runningDirty(){return !!runDraft&&runDraft.month===monthKey()}
+function runningValues(){
+ if(runningDirty())return runDraft;
+ const cash=snapshot('cash'),weeks=S.memberA.remainingWeeks,month=monthKey();
+ return {month,value:cash?.month===month?(cash.amount/100).toFixed(2):'',count:weeks?.month===month?weeks.count:S.weeks};
+}
+function runningResult(value,count){
+ if(value==='')return '<b>Cash per week</b><span class="cfBig">—</span>Enter your cupboard cash below.';
+ const n=Number(value);
+ if(!valid(n)||n<0)return 'Enter £0 or more with up to two decimal places.';
+ const total=pennies(n),weekly=Math.floor(total/count),extra=total%count;
+ const bills=cashflow().accounts.cash.out;
+ return '<b>Cash per week</b><span class="cfBig">'+money(weekly)+'</span>'+money(total)+' ÷ '+count+(count===1?' week':' weeks')+
+ (extra?' · '+extra+'p left over':'')+
+ (bills?'<div class="cfAlert">'+money(bills)+' in unpaid cash bills this month. '+(total<bills?'You’re '+money(bills-total)+' short for those bills.':'If you reserve that from this cash, you have <b>'+money(Math.floor((total-bills)/count))+' per week</b>.')+'</div>':'');
+}
+function runningPage(){
+ const {value,count}=runningValues();
+ return `<form class="cfPersonal" onsubmit="saveRunning();return false">
+ <h3>Running Total</h3>
+ <div class="cfNow" id="runResult" aria-live="polite">${runningResult(value,count)}</div>
+ <label class="cfField">Cash left in the cupboard<span>£<input required id="runCash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${safe(value)}" oninput="updateRunning()"></span></label>
+ <b>Weeks left</b>
+ <div class="cfTabs" role="group" aria-label="Weeks left" id="runWeeks">${[1,2,3,4,5,6].map(n=>'<button type="button" aria-pressed="'+(n===count)+'" class="'+(n===count?'active':'')+'" onclick="updateRunning('+n+')">'+n+'</button>').join('')}</div>
+ <small>Saving updates cupboard cash in Overview for both of you. Your payday plan stays the same.</small>
+ <button class="cfPrimary" id="saveRun">Save running total</button>
+ <small id="runStatus" role="status">${runningDirty()?'Unsaved changes':''}</small></form>`;
+}
+function updateRunning(count=runningValues().count){
+ const value=byId('runCash').value;
+ runDraft={month:monthKey(),value,count};
+ for(const b of byId('runWeeks').children){
+  const active=Number(b.textContent)===count;
+  b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);
+ }
+ byId('runResult').innerHTML=runningResult(value,count);
+ byId('runStatus').textContent='Unsaved changes';
+}
+function saveRunning(){
+ const {value,count,month}=runningValues();
+ if(value!==byId('runCash').value||!valid(Number(value))||value===''||Number(value)<0)return;
+ const amount=pennies(value);
+ if(snapshot('cash')?.month!==month||snapshot('cash').amount!==amount)
+  S.memberA.cashNow={month,amount,at:Date.now()};
+ S.memberA.remainingWeeks={month,count};
+ runDraft=null;save();
+ byId('runStatus').textContent='Saved on this phone.';
+}
 function snapshot(k){return pocket(k)[balanceField(k)]}
 function dateText(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
 function dueDate(b){
@@ -1698,7 +1760,7 @@ window.addEventListener('focus',refreshMonth);
 document.addEventListener('visibilitychange',refreshMonth);
 setInterval(refreshMonth,30000);
 init();
-window.budgetRuntime.safeToReload=()=>!busy && !!base && same(base,exp()) && !document.querySelector('.ov.open');
+window.budgetRuntime.safeToReload=()=>!runningDirty()&&!busy && !!base && same(base,exp()) && !document.querySelector('.ov.open');
 </script>
 </body>
 </html>
