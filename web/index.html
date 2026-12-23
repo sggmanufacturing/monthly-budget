@@ -622,6 +622,7 @@ function exp(){return dc({weeks:S.weeks,theme:S.theme,memberA:S.memberA,memberB:
 let rev=0,base=null,busy=false,again=false,waiter;
 function statusUI(label,detail,ok=false){
  document.getElementById('syncLabel').textContent=label;
+ if(byId('runStatus'))byId('runStatus').textContent=runningStatus(label);
  document.getElementById('syncDot').className=ok?'sync':'sync err';
  document.getElementById('saveState').textContent=detail;
  if(!S.loaded)document.getElementById('main').innerHTML='<div class="wkly"><p>'+detail+'</p><button class="btn bg" onclick="syncNow()">Retry</button></div>';
@@ -1391,6 +1392,17 @@ function runningResult(value,count){
  (extra?' · '+extra+'p left over':'')+
  (bills?'<div class="cfAlert">'+money(bills)+' in unpaid cash bills this month. '+(total<bills?'You’re '+money(bills-total)+' short for those bills.':'If you reserve that from this cash, you have <b>'+money(Math.floor((total-bills)/count))+' per week</b>.')+'</div>':'');
 }
+function runningStatus(label=byId('syncLabel').textContent){
+ if(runningDirty())return label==='Update waiting'?'Shared changes are waiting. Save or discard your edits to continue.':'Unsaved changes';
+ if(label==='Update waiting')return 'Sync paused. Finish editing to get the latest shared budget.';
+ if(label==='Pending')return 'Waiting to sync with the shared budget. Retrying automatically.';
+ if(label==='Offline')return 'Offline. Reconnecting to the shared budget…';
+ if(label==='Synced'&&same(base,exp()))return S.memberA.remainingWeeks?.month===monthKey()?'Running total synced to the shared budget.':'Shared budget synced.';
+ return label==='Saving…'?'Saving to the shared budget…':'Checking the shared budget…';
+}
+function discardRunning(){
+ runDraft=null;render();syncNow();
+}
 function runningPage(){
  const {value,count}=runningValues();
  return `<form class="cfPersonal" onsubmit="saveRunning();return false">
@@ -1401,7 +1413,8 @@ function runningPage(){
  <div class="cfTabs" role="group" aria-label="Weeks left" id="runWeeks">${[1,2,3,4,5,6].map(n=>'<button type="button" aria-pressed="'+(n===count)+'" class="'+(n===count?'active':'')+'" onclick="updateRunning('+n+')">'+n+'</button>').join('')}</div>
  <small>Saving updates cupboard cash in Overview for both of you. Your payday plan stays the same.</small>
  <button class="cfPrimary" id="saveRun">Save running total</button>
- <small id="runStatus" role="status">${runningDirty()?'Unsaved changes':''}</small></form>`;
+ <small id="runStatus" role="status">${runningStatus()}</small>
+ <button type="button" id="discardRun" class="cfLink" onclick="discardRunning()" ${runningDirty()?'':'hidden'}>Discard edits</button></form>`;
 }
 function updateRunning(count=runningValues().count){
  const value=byId('runCash').value;
@@ -1411,7 +1424,8 @@ function updateRunning(count=runningValues().count){
   b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);
  }
  byId('runResult').innerHTML=runningResult(value,count);
- byId('runStatus').textContent='Unsaved changes';
+ byId('discardRun').hidden=false;
+ byId('runStatus').textContent=runningStatus();
 }
 function saveRunning(){
  const {value,count,month}=runningValues();
@@ -1420,8 +1434,7 @@ function saveRunning(){
  if(snapshot('cash')?.month!==month||snapshot('cash').amount!==amount)
   S.memberA.cashNow={month,amount,at:Date.now()};
  S.memberA.remainingWeeks={month,count};
- runDraft=null;save();
- byId('runStatus').textContent='Saved on this phone.';
+ runDraft=null;byId('discardRun').hidden=true;save();
 }
 function snapshot(k){return pocket(k)[balanceField(k)]}
 function dateText(d){return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
