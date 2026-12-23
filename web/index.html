@@ -416,6 +416,8 @@ body>.tabs,#readPage .tabs{grid-template-columns:1fr 1fr 1.8fr 1.65fr 1.55fr;pad
 body>.tabs .tab,#readPage .tabs button{font-size:clamp(12px,3.55vw,16px);padding:6px 0;min-height:48px;min-width:0;line-height:1.15}
 #runResult{text-align:center;margin:14px 0}
 #runResult .cfBig{display:block}
+#runSlider{display:block;width:100%;min-height:34px;accent-color:var(--cf-accent);margin:0}
+#runResult .cfLine{border-top:1px solid #ffffff44;margin-top:8px;padding-top:8px;font-size:15px;text-align:left}
 #runWeeks button{min-width:0}
 </style>
 </head>
@@ -652,8 +654,8 @@ function mergeChanges(before,mine,remote){
   for(const field of ['basicWage','overdrawn',k==='memberA'?'commission':'childBenefit']){
    result[k][field]=choose(before[k][field],mine[k][field],remote[k][field],cap(k)+' '+field);
   }
-  for(const field of ['bankNow','cashNow','jointNow','remainingWeeks']){
-    const value=choose(before[k][field],mine[k][field],remote[k][field],field==='bankNow'?cap(k)+' balance':field==='cashNow'?'cupboard cash':field==='remainingWeeks'?'weeks left':'joint funds');
+  for(const field of ['bankNow','cashNow','jointNow','remainingWeeks','savingGoal']){
+    const value=choose(before[k][field],mine[k][field],remote[k][field],field==='bankNow'?cap(k)+' balance':field==='cashNow'?'cupboard cash':field==='remainingWeeks'?'weeks left':field==='savingGoal'?'cash savings goal':'joint funds');
     if(value!==undefined)result[k][field]=value;
   }
   const maps=[before,mine,remote].map(x=>new Map(x[k].bills.map(b=>[b.id,b])));
@@ -1377,17 +1379,33 @@ function pocket(k){return k==='memberB'?S.memberB:S.memberA}
 function balanceField(k){return k==='cash'?'cashNow':k==='joint'?'jointNow':'bankNow'}
 let runDraft=null;
 function runningDirty(){return !!runDraft&&runDraft.month===monthKey()}
+function cashGoal(){
+ const goal=S.memberA.savingGoal;
+ return goal?.month===monthKey()?goal.amount:0;
+}
 function runningValues(){
  if(runningDirty())return runDraft;
  const cash=snapshot('cash'),weeks=S.memberA.remainingWeeks,month=monthKey();
- return {month,value:cash?.month===month?(cash.amount/100).toFixed(2):'',count:weeks?.month===month?weeks.count:S.weeks};
+ return {month,goal:cashGoal()?(cashGoal()/100).toFixed(2):'',value:cash?.month===month?(cash.amount/100).toFixed(2):'',count:weeks?.month===month?weeks.count:S.weeks};
 }
-function runningResult(value,count){
+function runningResult(value,count,goal){
  if(value==='')return '<b>Cash per week</b><span class="cfBig">—</span>Enter your cupboard cash below.';
  const n=Number(value);
  if(!valid(n)||n<0)return 'Enter £0 or more with up to two decimal places.';
  const total=pennies(n),weekly=Math.floor(total/count),extra=total%count;
  const bills=cashflow().accounts.cash.out;
+ if(!valid(Number(goal))||Number(goal)<0)return 'Enter savings of £0 or more with up to two decimal places.';
+ const reserve=pennies(goal);
+ if(reserve){
+  const left=total-reserve,spend=left-bills;
+  const row=(title,n)=>'<div class="cfLine">'+title+'<b>'+money(n)+'</b></div>';
+  return '<b>Per week after savings and cash bills</b><span class="cfBig">'+money(Math.floor(Math.max(0,spend)/count))+'</span>'+
+   (spend>0&&spend%count?spend%count+'p left over':'')+
+   (bills?row('After saving '+money(reserve),left):'')+
+   (bills?row('Unpaid cash bills',-bills):'')+
+   row(spend<0?'Short this month':'Left this month',Math.abs(spend))+
+   (spend<0?'<div class="cfAlert">'+(total<bills?'Even without savings, cash bills are short by '+money(bills-total)+'.':'Reduce savings to '+money(total-bills)+' or less to cover cash bills.')+'</div>':'');
+ }
  return '<b>Cash per week</b><span class="cfBig">'+money(weekly)+'</span>'+money(total)+' ÷ '+count+(count===1?' week':' weeks')+
  (extra?' · '+extra+'p left over':'')+
  (bills?'<div class="cfAlert">'+money(bills)+' in unpaid cash bills this month. '+(total<bills?'You’re '+money(bills-total)+' short for those bills.':'If you reserve that from this cash, you have <b>'+money(Math.floor((total-bills)/count))+' per week</b>.')+'</div>':'');
@@ -1404,35 +1422,45 @@ function discardRunning(){
  runDraft=null;render();syncNow();
 }
 function runningPage(){
- const {value,count}=runningValues();
+ const {value,count,goal}=runningValues();
  return `<form class="cfPersonal" onsubmit="saveRunning();return false">
  <h3>Running Total</h3>
- <div class="cfNow" id="runResult" aria-live="polite">${runningResult(value,count)}</div>
+ <div class="cfNow" id="runResult" aria-live="polite">${runningResult(value,count,goal)}</div>
  <label class="cfField">Cash left in the cupboard<span>£<input required id="runCash" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${safe(value)}" oninput="updateRunning()"></span></label>
+ <label class="cfField">Cash to save this month<span>£<input id="runGoal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="${safe(goal)}" oninput="updateRunning()"></span></label>
+ <input type="range" id="runSlider" aria-label="Adjust cash savings in pounds" min="0" max="${Math.max(0,Math.floor(Number(value)))}" step="1" value="${Number(goal)}" oninput="byId('runGoal').value=this.value;updateRunning()">
+ <small>Include your savings in the cupboard total. Set savings to £0 to clear the goal.</small>
  <b>Weeks left</b>
  <div class="cfTabs" role="group" aria-label="Weeks left" id="runWeeks">${[1,2,3,4,5,6].map(n=>'<button type="button" aria-pressed="'+(n===count)+'" class="'+(n===count?'active':'')+'" onclick="updateRunning('+n+')">'+n+'</button>').join('')}</div>
- <small>Saving updates cupboard cash in Overview for both of you. Your payday plan stays the same.</small>
+ <small>Saving shares this month’s goal, cash and weeks left. Your payday plan stays the same.</small>
  <button class="cfPrimary" id="saveRun">Save running total</button>
  <small id="runStatus" role="status">${runningStatus()}</small>
  <button type="button" id="discardRun" class="cfLink" onclick="discardRunning()" ${runningDirty()?'':'hidden'}>Discard edits</button></form>`;
 }
 function updateRunning(count=runningValues().count){
- const value=byId('runCash').value;
- runDraft={month:monthKey(),value,count};
+ const value=byId('runCash').value,goal=byId('runGoal').value,slider=byId('runSlider');
+ slider.max=Math.max(0,Math.floor(Number(value)));
+ slider.value=Number(goal);
+ runDraft={month:monthKey(),value,count,goal};
  for(const b of byId('runWeeks').children){
   const active=Number(b.textContent)===count;
   b.classList.toggle('active',active);b.setAttribute('aria-pressed',active);
  }
- byId('runResult').innerHTML=runningResult(value,count);
+ byId('runResult').innerHTML=runningResult(value,count,goal);
  byId('discardRun').hidden=false;
  byId('runStatus').textContent=runningStatus();
 }
 function saveRunning(){
- const {value,count,month}=runningValues();
+ const {value,count,month,goal}=runningValues();
+ const reserve=pennies(goal);
+ if(!valid(Number(goal))||Number(goal)<0||reserve>pennies(value)){
+  alert('Choose savings between £0 and the cash in the cupboard.');return;
+ }
  if(value!==byId('runCash').value||!valid(Number(value))||value===''||Number(value)<0)return;
  const amount=pennies(value);
  if(snapshot('cash')?.month!==month||snapshot('cash').amount!==amount)
   S.memberA.cashNow={month,amount,at:Date.now()};
+ if(reserve!==cashGoal())S.memberA.savingGoal={month,amount:reserve};
  S.memberA.remainingWeeks={month,count};
  runDraft=null;byId('discardRun').hidden=true;save();
 }
@@ -1500,6 +1528,7 @@ function cashflow(){
  }
  const available={},moves=[],uncovered={};
  for(const a of Object.values(accounts))available[a.k]=a.known?Math.max(0,a.left):0;
+ available.cash=Math.max(0,available.cash-cashGoal());
  // Allocate each spare penny once. All of the source's bills are protected first.
  for(const g of gaps){
   let need=g.amount;
@@ -1574,7 +1603,7 @@ function balancesForm(m){
  return '<p>Enter what is in each account now. Use ± for a negative balance. Leave an unknown amount blank.</p>'+
  balanceKeys.map(k=>{
  const a=m.accounts[k];
- const hint=k==='cash'?'Include cash for unpaid bills. Leave out protected savings and spending envelopes.':k==='joint'?'Only enter money you can move after protecting joint commitments.':'Use the balance after cleared payments. Do not add future pay.';
+ const hint=k==='cash'?'Include unpaid cash bills and your Running Total savings goal. Leave out any other protected savings.':k==='joint'?'Only enter money you can move after protecting joint commitments.':'Use the balance after cleared payments. Do not add future pay.';
  return balanceInput(k,a.start,hint+(a.reading?' Last entry · '+stamp(a.reading)+'.':''));
  }).join('')+'<button class="cfPrimary" onclick="saveBalances()">Save balances</button><p>Amounts are shared on both phones. Confirm them again each month. This does not change your payday plan.</p>';
 }
@@ -1618,6 +1647,10 @@ function summaryCheck(m){
  const stale=accounts.some(a=>a.known&&new Date(a.reading.at).toDateString()!==m.now.toDateString());
  let out='<div class="cfLine"><h3>'+date+'</h3><button class="cfLink" onclick="drawCheck(\'balances\')">Edit balances</button></div>';
  out+='<p>Manual balances · No bank connection. Only this month’s unpaid bills count here. Future income is not included.</p>';
+ if(cashGoal()){
+  const a=m.accounts.cash;
+  out+='<p class="cfAfter">Cupboard cash includes your '+money(cashGoal())+' savings goal. '+(a.known&&a.left<cashGoal()?'Review your goal in Running Total. Cash bills come first.':'Deposit suggestions protect this amount.')+'</p>';
+ }
  if(stale)out+='<p class="cfAlert">Some balances are from an earlier day. Update them before relying on this check.</p>';
  if(!accounts.some(a=>a.known))out+='<button class="cfPrimary" onclick="drawCheck(\'balances\')">Enter current balances</button>';
  out+='<div class="cfBox">'+accounts.filter(a=>a.k!=='joint'||a.known).map(a=>{
